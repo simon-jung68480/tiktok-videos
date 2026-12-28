@@ -1,0 +1,25 @@
+{
+ "lines": [
+  "Never answer the drive through after midnight. That was rule one.",
+  "But Mia just laughed. It was her very first night shift.",
+  "Then, the speaker crackled. One burger, please. And no pickles.",
+  "She checked the camera. No car. Nobody at all.",
+  "But the voice said, I am not in a car. Look up.",
+  "Every night, a giant statue stands on the roof. Tonight, the roof is empty.",
+  "He was right outside the window. Huge, hungry, and very polite.",
+  "Mia gave him the burger. He smiled, and whispered, good luck with rule two.",
+  "Rule two. Never open the freezer. So why is the freezer knocking?"
+ ],
+ "gaps": [
+  0.35,
+  0.35,
+  0.45,
+  0.4,
+  0.45,
+  0.45,
+  0.4,
+  0.5,
+  1.3
+ ],
+ "voice": 1
+}

@@ -1,10 +1,12 @@
 # Plan (live state)
 
-Current: series A = The Last Stage (next: part 4). Series B = Night Shift at Block Burger (next: part 1). Next post: series B, part 1.
+Current: series A = The Last Stage (next: part 4). Series B = Night Shift at Block Burger (next: part 2). Next post: series A, part 4.
 
-Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four.
+Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue.
 
-Lessons: none yet.
+Lessons: none yet (4 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
+
+Results read on 28 December 2026, 17:47 UTC (views / average watched): Last Stage 1: 272 / 7.4 s. Last Stage 2: 105 / 9.1 s. Last Stage 3: 146 / 4.7 s.
 
 ## Planning rules
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
@@ -18,7 +20,7 @@ Lessons: none yet.
 
 ## Bank
 1. **The Last Stage** (mystery obby, running). Counter: stage or players.
-2. **Night Shift at Block Burger** (funny-creepy). A new worker gets a list of odd rules; each episode one rule is broken. Counter: the clock, 12 AM to 6 AM.
+2. **Night Shift at Block Burger** (funny-creepy, running). A new worker gets a list of odd rules; each episode one rule is broken. Counter: the clock, 12 AM to 6 AM.
 3. **Floor Minus One** (adventure). A lift with a button that should not exist; each floor is a new world. Counter: floor number.
 4. **One Block Island** (survival). A player starts on a single block in an empty sea and must grow it. Counter: blocks.
 5. **Admin for a Day** (comedy). A beginner gets admin powers by mistake, and each command goes wrong. Counter: players online.
@@ -33,3 +35,9 @@ Lessons: none yet.
 2. 300 days later Leo (blue, red hair) reads the back of the sign, TAKE IT TOGETHER. They touch the trophy together, Max is free, but the counter says 3 winners.
 3. The third is Sam (purple, blond), a kid who built the obby alone and wanted a friend. The three become friends. Door 101 opens and needs four players: number four is "you".
 To do, 2 or 3 episodes: who is player 4, what is in stage 101, then a real ending.
+
+## Night Shift at Block Burger so far
+Cast and look: Mia (red cap and apron, teal shirt, headset, black ponytail), Bob the giant burger-headed roof statue (red jacket, white gloves; huge but polite). Voice 1. Counter: the clock. Sets: kitchen with the drive through window, freezer door, night street with the neon sign. Source files to reuse: `series/night-shift/` (scenes.js, audio.py, script.json).
+1. (published 28 December 2026) Rule 1: never answer the drive through after midnight. Mia laughs and answers. The camera shows nobody; the voice says look up; the roof statue is gone and is at the window. He only wants a burger with no pickles, and wishes her good luck with rule 2. Ends at 1:00 AM: rule 2, never open the freezer, and the freezer is knocking.
+Open question: who or what is knocking in the freezer?
+To do, 3 to 5 episodes, about one hour of the night each: rule 2 (freezer), more rules, who wrote the rules and why, then a real ending at 6 AM.
