@@ -1,9 +1,8 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-1. `real_time_scale`: "How far does light get in one second? ✨"
-2. `ring_escape`: "Did you think it would make it? 😳"
-3. `odd_one_out`: "How many did you find? 👀"
+1. `ring_escape`: "Did you think it would make it? 😳"
+2. `odd_one_out`: "How many did you find? 👀"
 
 ## Choosing rules
 - First 12 posts: test at least 6 different formats, never the same twice in a row.
@@ -24,10 +23,13 @@ Tiny stories with shapes: a small square that wants to be a circle, 20 seconds, 
 Maths magic: a trick that works with any number the viewer picks; a pattern that draws itself.
 
 ## Posted
-None yet.
+1. 28 December 2026, 19:48 UTC. `real_time_scale`, 21.1 s, voice 9, branch var-light-second. Caption: "How far does light get in one second? ✨". Question added on screen from the first frame. Comment suggested to pin: "If you could travel at light speed, where would you go first? 🚀"
+
+Baseline, the five 35 s stories of the account, read the same day at about 19:45 UTC (views / average watched / full watched): 608 / 7.3 s / 11.5%; 177 / 9.7 s / 11.4%; 173 / 6.8 s / 5.9%; 214 / 6.1 s / 9.4%; 214 / 5.6 s / 6.9%. About 20% of the length watched on average: that is the figure to beat.
 
 ## Sources
-Speed of light: 299,792 km/s exact by definition (BIPM). Earth's equator 40,075 km, 7.48 laps per second. Moon, mean distance 384,400 km, 1.28 s. Sun 499 s, 8 min 19 s, said as eight minutes and twenty seconds. Proxima Centauri 4.24 light-years. Standard reference values (NASA, IAU).
+Speed of light: 299,792 km/s exact by definition (BIPM). Earth's equator 40,075 km, 7.48 laps per second. Moon, mean distance 384,400 km, 1.28 s. Sun 499 s, 8 min 19 s, said as eight minutes and twenty seconds. Proxima Centauri 4.24 light-years. Standard reference values (NASA, IAU). Pages read 28 December 2026: NASA Glenn (7.5 laps), Space.com (299,792,458 m/s), Smithsonian How Things Fly (8 min 20 s), Royal Museums Greenwich and Caltech Cool Cosmos (384,400 km, about 1.3 s), NASA Hubble and ESA (Proxima, just over 4 light-years).
 
 ## Lessons
 From the stories on this account: 35 s videos were watched 5 to 10 s on average. Shorter, with the question at once.
+Large centred text: `maxw` 820, otherwise it goes past x 960, under the TikTok buttons.
