@@ -1,12 +1,13 @@
 # Plan (live state)
 
-Current: series A = The Last Stage (next: part 4). Series B = Night Shift at Block Burger (next: part 2). Next post: series A, part 4.
+Current: series A = The Last Stage (next: part 5, the season finale). Series B = Night Shift at Block Burger (next: part 2). Next post: series B, part 2.
 
-Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue.
+Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped.
 
-Lessons: none yet (4 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
+Lessons: none yet (5 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
 
-Results read on 28 December 2026, 17:47 UTC (views / average watched): Last Stage 1: 272 / 7.4 s. Last Stage 2: 105 / 9.1 s. Last Stage 3: 146 / 4.7 s.
+Results read on 28 December 2026, 18:24 UTC (views / average watched): Last Stage 1: 361 / 6.8 s. Last Stage 2: 168 / 8.7 s. Last Stage 3: 168 / 6.6 s. Night Shift 1: 138 / 5.7 s after 37 minutes. Last Stage 4 was published just after.
+To test: Last Stage 4 opens on a fall, with no set-up shot; compare its average watched with parts 1 to 3.
 
 ## Planning rules
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
@@ -30,11 +31,14 @@ Results read on 28 December 2026, 17:47 UTC (views / average watched): Last Stag
 9. **Ghost Run** (sport). A racer keeps losing to a ghost with their own name. Counter: lap time.
 10. **The Smallest Player** (heart-warming). A tiny character in a world built for giants. Counter: height.
 
-## The Last Stage so far (3 episodes published on 28 December 2026)
+## The Last Stage so far (4 episodes published on 28 December 2026)
 1. Max (orange) reaches stage 100. A dark hooded player holds a sign, DO NOT TAKE THE TROPHY. Max takes it, the stranger vanishes, Max is stuck holding the sign.
 2. 300 days later Leo (blue, red hair) reads the back of the sign, TAKE IT TOGETHER. They touch the trophy together, Max is free, but the counter says 3 winners.
 3. The third is Sam (purple, blond), a kid who built the obby alone and wanted a friend. The three become friends. Door 101 opens and needs four players: number four is "you".
-To do, 2 or 3 episodes: who is player 4, what is in stage 101, then a real ending.
+4. Door 101 has no floor: the three fall past 90 and 50 and land on stage 1. A tiny player (green jacket, brown hair, name tag YOU) has been too scared to make the first jump for six years. Max turns around, they catch him, the tower lights up, counter 4/4. The last stage was going back for someone. Then the top of the tower is gone, pulled block by block into a purple hole in the sky.
+Open question: who or what took the top of the tower?
+To do: part 5, the real ending. Idea: the tower is rebuilding itself, its stages fold down into a bridge so that nobody has to climb alone, and all the players who ran past come back.
+Source files to reuse: `series/last-stage/` (part 4: scenes.js, audio.py, script.json, and prep.py with the 101 caption fix). Voice 6. Little player = `pip`, scale .62; sets `shaft`, `room`, `base`.
 
 ## Night Shift at Block Burger so far
 Cast and look: Mia (red cap and apron, teal shirt, headset, black ponytail), Bob the giant burger-headed roof statue (red jacket, white gloves; huge but polite). Voice 1. Counter: the clock. Sets: kitchen with the drive through window, freezer door, night street with the neon sign. Source files to reuse: `series/night-shift/` (scenes.js, audio.py, script.json).
