@@ -1,8 +1,7 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-1. `ring_escape`: "Did you think it would make it? 😳"
-2. `odd_one_out`: "How many did you find? 👀"
+1. `odd_one_out`: "How many did you find? 👀"
 
 ## Choosing rules
 - First 12 posts: test at least 6 different formats, never the same twice in a row.
@@ -24,6 +23,9 @@ Maths magic: a trick that works with any number the viewer picks; a pattern that
 
 ## Posted
 1. 28 December 2026, 19:48 UTC. `real_time_scale`, 21.1 s, voice 9, branch var-light-second. Caption: "How far does light get in one second? ✨". Question added on screen from the first frame. Comment suggested to pin: "If you could travel at light speed, where would you go first? 🚀"
+2. 28 December 2026, 21:13 UTC. `ring_escape`, 16.5 s, no voice, 28 bounces, out with 0.37 s left, branch var-ring-escape. Caption: "Did you think it would make it? 😳". Rings made smaller and end text narrower than the first draft. Comment suggested to pin: "10 rings next time. Does it make it? 👀"
+
+Results read 28 December 2026, about 21:12 UTC (views / average watched / share of length / full watched): post 1 `real_time_scale`, about 1 h 25 after posting: 104 / 12.8 s / 61% / 6.9%, 3 likes, no share, no comment. Best watch time of the account, but under 200 views: too early to conclude. Few reach the end: test a shorter version (15 s).
 
 Baseline, the five 35 s stories of the account, read the same day at about 19:45 UTC (views / average watched / full watched): 608 / 7.3 s / 11.5%; 177 / 9.7 s / 11.4%; 173 / 6.8 s / 5.9%; 214 / 6.1 s / 9.4%; 214 / 5.6 s / 6.9%. About 20% of the length watched on average: that is the figure to beat.
 
@@ -33,3 +35,4 @@ Speed of light: 299,792 km/s exact by definition (BIPM). Earth's equator 40,075 
 ## Lessons
 From the stories on this account: 35 s videos were watched 5 to 10 s on average. Shorter, with the question at once.
 Large centred text: `maxw` 820, otherwise it goes past x 960, under the TikTok buttons.
+Rings and other round shapes: keep the outer radius at 420 or less when centred at x 540.

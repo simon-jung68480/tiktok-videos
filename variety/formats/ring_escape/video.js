@@ -1,5 +1,5 @@
 // SIMULATION: a ball must break out of rotating rings before the clock ends. No voice. Change SEED0, colours, ring count, gap, gravity, question.
-const N=8,CX=W/2,CY=815,RB=26,GAP=.62,R0=130,DR=44,SEED0=1,LIMIT=15;
+const N=8,CX=W/2,CY=815,RB=26,GAP=.62,R0=130,DR=41,SEED0=1,LIMIT=15;
 const rad=i=>R0+i*DR,sp=i=>(i%2?-1:1)*(1.5-.1*i),ang0=i=>i*2.1;
 function sim(seed,rec){const r=RNG(seed);let x=0,y=-20,a=r()*TAU,vx=Math.cos(a)*620,vy=Math.sin(a)*620,k=0,t=0;const dt=1/480,ev=[],P=[],br=[];
  while(t<LIMIT+2.6){vy+=900*dt;x+=vx*dt;y+=vy*dt;t+=dt;if(k<N){const d=Math.hypot(x,y),R=rad(k);if(d+RB>R-7){const th=Math.atan2(y,x),c=ang0(k)+sp(k)*t;let q=(th-c)%TAU;if(q>Math.PI)q-=TAU;if(q<-Math.PI)q+=TAU;if(Math.abs(q)<GAP/2+.04*0){br.push(t);ev.push([t,'break',k]);k++}else{const nx=x/d,ny=y/d,vn=vx*nx+vy*ny;if(vn>0){vx-=2*vn*nx;vy-=2*vn*ny;const s=Math.hypot(vx,vy),w=Math.min(1050,Math.max(720,s))/s;const j=(r()-.5)*.25,cs=Math.cos(j),sn=Math.sin(j);[vx,vy]=[(vx*cs-vy*sn)*w,(vx*sn+vy*cs)*w];ev.push([t,'hit',k]);}const o=R-7-RB-.5;x=nx*o;y=ny*o}}}if(rec)P.push([x,y])}
@@ -16,5 +16,5 @@ function draw(t){g.drawImage(bg,0,0);const hits=S.ev.filter(e=>e[1]=='hit'&&e[0]
  const left=Math.max(0,LIMIT-t),won=t>END;
  text('CAN IT ESCAPE',W/2,210,96,'#fff',{scale:.9+.1*back(t/.3)});text('IN 15 SECONDS?',W/2,312,96,'#ffe03a',{scale:.9+.1*back(t/.3)});
  if(!won){const u=left<5?1+.12*Math.exp(-((LIMIT-t)%1<.001?0:(1-((LIMIT-t)%1)))*6):1;text(left.toFixed(2),W/2,1350,140,left<5?'#ff3355':'#fff',{scale:u})}
- else{text('ESCAPED!',W/2,790,190,'#ffe03a',{scale:back((t-END)/.35)});text((LIMIT-END).toFixed(2)+' s left',W/2,940,84,'#fff',{a:cl((t-END-.2)*5)});confetti(t,END,W/2,860,120)}
+ else{text('ESCAPED!',W/2,790,190,'#ffe03a',{maxw:820,scale:back((t-END)/.35)});text((LIMIT-END).toFixed(2)+' s left',W/2,940,84,'#fff',{a:cl((t-END-.2)*5)});confetti(t,END,W/2,860,120)}
  pill('BOUNCES '+nb,W/2,1475,50,'#6ff0ff')}
