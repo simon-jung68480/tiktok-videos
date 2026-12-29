@@ -1,25 +1,11 @@
-{
- "lines": [
-  "Never answer the drive through after midnight. That was rule one.",
-  "But Mia just laughed. It was her very first night shift.",
-  "Then, the speaker crackled. One burger, please. And no pickles.",
-  "She checked the camera. No car. Nobody at all.",
-  "But the voice said, I am not in a car. Look up.",
-  "Every night, a giant statue stands on the roof. Tonight, the roof is empty.",
-  "He was right outside the window. Huge, hungry, and very polite.",
-  "Mia gave him the burger. He smiled, and whispered, good luck with rule two.",
-  "Rule two. Never open the freezer. So why is the freezer knocking?"
- ],
- "gaps": [
-  0.35,
-  0.35,
-  0.45,
-  0.4,
-  0.45,
-  0.45,
-  0.4,
-  0.5,
-  1.3
- ],
- "voice": 1
-}
+{"lines":[
+"Something in this freezer is alive. And it wants to get out.",
+"Rule two says, never open it. But Mia feels sorry for it.",
+"She pulls the door. Ice, smoke, and two tiny eyes.",
+"It is a pickle. A very small, very cold pickle.",
+"He whispers, close the door. Or somebody will eat me.",
+"Then the lights go out. A giant hand comes through the window.",
+"But the giant does not eat him. He hugs him. They are best friends.",
+"So that is why he always orders his burger with no pickles.",
+"Rule three. If you see yourself at the door, do not let her in."],
+"gaps":[0.3,0.3,0.35,0.35,0.35,0.35,0.4,0.45,1.4],"voice":1}

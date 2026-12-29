@@ -1,13 +1,16 @@
 # Plan (live state)
 
-Current: series A = The Last Stage (next: part 5, the season finale). Series B = Night Shift at Block Burger (next: part 2). Next post: series B, part 2.
+Current: series A = The Last Stage (next: part 5, the season finale). Series B = Night Shift at Block Burger (next: part 3). Next post: series A, part 5.
 
-Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped.
+Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped; the monster in the freezer is a tiny pickle, the giant's best friend (that is why he orders no pickles).
 
 Lessons: none yet (5 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
 
 Results read on 28 December 2026, 18:24 UTC (views / average watched): Last Stage 1: 361 / 6.8 s. Last Stage 2: 168 / 8.7 s. Last Stage 3: 168 / 6.6 s. Night Shift 1: 138 / 5.7 s after 37 minutes. Last Stage 4 was published just after.
-To test: Last Stage 4 opens on a fall, with no set-up shot; compare its average watched with parts 1 to 3.
+Results read on 29 December 2026, about 00:10 UTC (views / average watched / full watched): Last Stage 1: 654 / 7.3 s / 11.2%. 2: 180 / 9.7 s / 11.3%. 3: 174 / 6.7 s / 5.8%. 4: 217 / 5.7 s / 7.1%. Night Shift 1: 214 / 6.1 s / 9.1%. No viewer comment with an idea yet.
+First reading: opening on a fall (Last Stage 4) did not raise the watch time. Too few views to conclude.
+To test: Night Shift 2 is shorter (31.6 s), opens on the knocking freezer with no set-up, shots of about 1.3 s; compare its average watched with Night Shift 1.
+Done: Last Stage 4 opens on a fall, with no set-up shot; compare its average watched with parts 1 to 3.
 
 ## Planning rules
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
@@ -43,5 +46,7 @@ Source files to reuse: `series/last-stage/` (part 4: scenes.js, audio.py, script
 ## Night Shift at Block Burger so far
 Cast and look: Mia (red cap and apron, teal shirt, headset, black ponytail), Bob the giant burger-headed roof statue (red jacket, white gloves; huge but polite). Voice 1. Counter: the clock. Sets: kitchen with the drive through window, freezer door, night street with the neon sign. Source files to reuse: `series/night-shift/` (scenes.js, audio.py, script.json).
 1. (published 28 December 2026) Rule 1: never answer the drive through after midnight. Mia laughs and answers. The camera shows nobody; the voice says look up; the roof statue is gone and is at the window. He only wants a burger with no pickles, and wishes her good luck with rule 2. Ends at 1:00 AM: rule 2, never open the freezer, and the freezer is knocking.
-Open question: who or what is knocking in the freezer?
-To do, 3 to 5 episodes, about one hour of the night each: rule 2 (freezer), more rules, who wrote the rules and why, then a real ending at 6 AM.
+2. (published 29 December 2026) Rule 2: never open the freezer. Something alive knocks, Mia opens: a very small, very cold pickle with a red scarf, who is afraid to be eaten. The lights go out, the giant's hand takes him through the window, and hugs him: they are best friends, that is why he always orders with no pickles. Ends at 2:00 AM: rule 3, if you see yourself at the door, do not let her in; a second Mia smiles and waves behind the glass.
+Open question: who is the other Mia?
+To do, 2 to 4 episodes: rule 3 (idea: the other Mia comes from 6 AM and is the one who wrote the rules), why the rules exist, then a real ending at 6 AM.
+New in the source files (part 2, they replace part 1, which is in the git history): `pik` the pickle, `mia2` the double, sets `ice` (inside the freezer) and `dr` (front door), `hearts`, papers `pm[2]` rule 3 and `pm[3]` order.

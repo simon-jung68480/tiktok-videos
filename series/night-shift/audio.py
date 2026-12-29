@@ -20,9 +20,9 @@ mid=lambda n:440*2**((n-69)/12)
 A=[b['a'] for b in B]
 nb=round(T/.5);beat=T/nb   # sneaky swing, 120 bpm
 def on(t):
-    return (B[1]['s']-.05<=t<A[2]['crackled']-.1) or (A[6]['very']-.1<=t<A[7]['rule']-.1)
+    return (A[6]['he']-.05<=t<B[8]['s']-.1)
 def soft(t):  # tiptoe plucks only
-    return (A[2]['one']<=t<A[3]['no']) or (B[5]['s']<=t<A[5]['tonight']-.1)
+    return (B[1]['s']<=t<A[2]['ice']-.1) or (B[3]['s']<=t<A[5]['out']-.1)
 R1=[45,45,41,40];SC1=[69,72,75,76,75,72,69,68]
 for i in range(nb):
     t=i*beat;r=R1[(i//4)%4]
@@ -36,45 +36,54 @@ for i in range(nb):
         add(mus,pl(mid(SC1[(i*2)%8]+12),.25),t+beat*.66,.1,.3)
 def drone(t0,t1,notes,g):
     t=tt(t1-t0);x=sum(np.sin(2*np.pi*mid(n)*t+.6*np.sin(2*np.pi*(4+j*.7)*t))for j,n in enumerate(notes))+flt(rng.standard_normal(len(t)),200,'low')*2;add(mus,fade(x,.3,.3),t0,g)
-drone(0,B[1]['s'],[33,45,51],.12);drone(A[2]['crackled'],B[4]['s'],[33,45,46],.06);drone(B[4]['s'],B[5]['s'],[31,43,49,50],.11)
-drone(A[5]['tonight'],A[6]['very'],[29,41,47,48],.12);drone(A[7]['rule'],T,[31,43,49,55],.11)
+drone(0,B[1]['s'],[33,45,51],.12);drone(A[2]['ice'],B[3]['s'],[31,43,50],.09);drone(A[5]['out'],A[6]['he'],[29,41,47,48],.12);drone(B[8]['s'],T,[31,43,49,55],.11)
 hb=sweep(70,42,.16)*ad(.16,.004,.06)
 def beatH(t,e,d):
     while t<e: add(fx,hb,t,.8);add(fx,hb,t+.19,.55);t+=d
-beatH(.15,A[0]['that'],.75);beatH(B[4]['s'],A[4]['look'],.65);beatH(A[5]['tonight']+.3,B[6]['s'],.6)
+beatH(A[2]['ice'],A[2]['eyes'],.65);beatH(A[5]['a'],A[6]['he']-.1,.6);beatH(B[8]['s']+.2,T-.3,.7)
 wh=flt(noise(.32),[500,4000],'band')*np.sin(np.pi*tt(.32)/.32)**2
 for b in B[1:]: add(fx,wh,b['s']-.17,.35)
-for x in(A[0]['that'],A[1]['it'],A[2]['one'],A[2]['and'],A[4]['i'],A[5]['statue'],A[6]['hungry'],A[7]['he'],A[7]['good'],A[8]['never'],A[8]['so']): add(fx,wh,x-.2,.22)
+for x in(A[0]['and'],A[1]['but'],A[2]['ice'],A[2]['two'],A[3]['very'],A[3]['cold']-.4,A[4]['or'],A[5]['a'],A[6]['not'],A[6]['he'],A[6]['they'],A[7]['always'],A[7]['with'],A[8]['at'],A[8]['do'],A[8]['let']): add(fx,wh,x-.2,.22)
 boom=sweep(110,28,1.3,.5)*ad(1.3,.003,.45)
 def sting(t0,g):
     for f in(622,659,932,988):x=np.sin(2*np.pi*f*tt(.9)*(1+.004*np.sin(2*np.pi*7*tt(.9))));add(fx,fade(x,.01,.6),t0,g)
-add(fx,boom,.02,.8);add(fx,boom,A[0]['midnight'],.8);sting(A[0]['midnight'],.05)
-for k in range(2): add(fx,pl(mid(60),.9),A[0]['midnight']+k*.35,.3)          # clock bell
-for k in range(4): add(fx,pl(mid(76+k*3),.15),A[1]['laughed']+k*.08,.12)     # laugh
-crk=lambda t0,d,g:[add(fx,flt(noise(.03),[1500,6000],'band')*ad(.03,.001,.01),t0+rng.uniform(0,d),g*rng.uniform(.4,1)) for _ in range(int(d*45))]
-crk(A[2]['crackled']-.1,.65,.5);crk(A[2]['one'],1.9,.12)
-bp=lambda f,d=.09:np.sin(2*np.pi*f*tt(d))*ad(d,.003,.06)
-for f in(880,1175): add(fx,bp(f,.2),A[2]['crackled']-.35+(f>900)*.12,.3)      # ding
-for x in(A[3]['camera'],A[3]['no'],A[3]['nobody']): add(fx,bp(1500),x-.06,.25)
-h=np.sin(2*np.pi*60*tt(B[4]['s']-A[3]['no']))+.4*flt(noise(B[4]['s']-A[3]['no']),3000,'high');h=h[:int((B[4]['s']-A[3]['no'])*SR)-1];add(fx,fade(h,.02,.05),A[3]['no'],.05)
-crk(A[4]['i'],1.2,.12)
-add(fx,sweep(180,700,.8)*fade(np.ones(int(.8*SR)),.1,.3),A[4]['look'],.12)
-add(fx,boom,A[5]['tonight'],.95);sting(A[5]['tonight'],.06);add(fx,boom,A[5]['is'],.5)
-rm=flt(noise(.6),140,'low');rm/=abs(rm).max()
-sting(B[6]['s']+.2,.06);add(fx,boom,A[6]['outside'],.8)
-for x in(A[6]['huge'],A[6]['huge']+.22): add(fx,boom,x,.95);add(fx,fade(rm,.01,.3),x,.5)
-add(fx,sweep(90,55,.5)*(1+.6*np.sin(2*np.pi*23*tt(.5)))*fade(np.ones(int(.5*SR)),.05,.2),A[6]['hungry'],.45)  # tummy
-for k,n in enumerate([72,76,79]): add(fx,pl(mid(n),.6),A[6]['very']+k*.07,.3)
-add(fx,sweep(300,700,.18)*ad(.18,.005,.09),A[7]['gave'],.22);add(fx,sweep(420,180,.1)*ad(.1,.002,.04),A[7]['him']+.05,.5)
-for k,n in enumerate([76,79,84,88]): add(fx,pl(mid(n),.6),A[7]['smiled']+k*.06,.26)
-add(fx,boom,A[7]['rule'],.8);sting(A[7]['rule'],.05)
-air=flt(noise(T-A[8]['never']),[300,1800],'band');add(fx,fade(air/abs(air).max(),.4,.3),A[8]['never'],.12)
+bell=lambda ns,t0,g,st=.07:[add(fx,pl(mid(n),.6),t0+k*st,g) for k,n in enumerate(ns)]
+# freezer knocks (same times as the picture)
 kn=lambda:(sweep(210,75,.3,.4)*ad(.3,.001,.05)+.5*flt(noise(.3),[250,1600],'band')*ad(.3,.001,.025)+.25*np.sin(2*np.pi*430*tt(.3))*ad(.3,.001,.07))
-K=A[8]['knocking']
-for d,g in((A[8]['freezer']+.12,.45),(A[8]['so']-.02,.5),(A[8]['why']+.12,.45),(A[8]['is']+.32,.45),(K,.6),(K+.22,.6),(K+.62,1),(K+.84,1),(K+1.25,1.5),(K+1.42,1.5)): add(fx,kn(),d,g)
-add(fx,np.sin(2*np.pi*310*tt(.4)*(1+.15*tt(.4)))*fade(np.ones(int(.4*SR)),.1,.15)*(np.sign(np.sin(2*np.pi*38*tt(.4)))*.5+.5),K+.72,.08) # handle
+for t0,g in((0,1.3),(.25,1.3),(.95,.7),(1.17,.7),(1.8,.9),(2.0,.9),(2.3,.9),(2.62,1.2)): add(fx,kn(),t0,g)
+add(fx,boom,0,.8)
+rat=lambda:np.sin(2*np.pi*310*tt(.4)*(1+.15*tt(.4)))*fade(np.ones(int(.4*SR)),.1,.15)*(np.sign(np.sin(2*np.pi*38*tt(.4)))*.5+.5)
+add(fx,rat(),A[0]['and'],.07);add(fx,rat(),A[0]['get'],.07)
+bell([69,65],A[1]['sorry'],.22,.18)
+# door creak + cold air
+cr=sweep(260,520,.6)*(np.sign(np.sin(2*np.pi*(18+30*tt(.6))*tt(.6)))*.5+.5)*fade(np.ones(int(.6*SR)),.05,.15);add(fx,cr,A[2]['pulls']+.1,.12)
+air=flt(noise(B[5]['s']-A[2]['door']),[300,1800],'band');add(fx,fade(air/abs(air).max(),.3,.4),A[2]['door'],.16)
+add(fx,boom,A[2]['ice'],.6)
+bp=lambda f,d=.09:np.sin(2*np.pi*f*tt(d))*ad(d,.003,.06)
+for x in(A[2]['two']+.12,A[2]['eyes']+.08): add(fx,bp(900,.12),x,.3);add(fx,bp(1300,.12),x+.07,.3)
+bell([72,76,79,84],B[3]['s']+.04,.28)
+for k in range(9): add(fx,hat,A[3]['cold']-.35+k*.09,.35);add(fx,bp(2100,.03),A[3]['cold']-.35+k*.09,.12)   # teeth
+add(fx,sweep(300,900,.16)*ad(.16,.005,.09),A[4]['close'],.12)
+add(fx,sweep(700,200,.3)*ad(.3,.005,.15),A[4]['eat'],.28);add(fx,sweep(420,180,.1)*ad(.1,.002,.04),A[4]['eat']+.3,.4)
+# lights out, hand
+add(fx,sweep(420,40,.6)*fade(np.ones(int(.6*SR)),.005,.3),A[5]['out']-.05,.3);add(fx,kick,A[5]['out']-.05,.9)
+add(fx,boom,A[5]['a'],.95);sting(A[5]['a'],.06)
+rm=flt(noise(.8),140,'low');rm/=abs(rm).max();add(fx,fade(rm,.1,.3),A[5]['hand'],.5)
+add(fx,sweep(300,900,.25)*ad(.25,.01,.15),A[5]['through']+.05,.25)
+add(fx,boom,B[6]['s'],.7);sting(B[6]['s']+.05,.045)
+bell([72,76,79,84,88],A[6]['he']-.03,.32);add(fx,sweep(260,520,.2)*ad(.2,.01,.1),A[6]['hugs'],.22)
+bell([76,79,84,88,91],A[6]['they'],.26,.06)
+bell([79,84],A[7]['why'],.3);add(fx,bp(1500),A[7]['always'],.25);bell([84,88,91],A[7]['pickles'],.24)
+# rule three, front door
+add(fx,boom,B[8]['s'],.8);sting(A[8]['three'],.05)
+for k,n in enumerate((76,72)): add(fx,np.sin(2*np.pi*mid(n)*tt(.9))*ad(.9,.004,.35),A[8]['yourself']+.05+k*.3,.3)  # door bell
+add(fx,boom,A[8]['door'],.9);sting(A[8]['door'],.06)
+gk=lambda:(np.sin(2*np.pi*620*tt(.15))*ad(.15,.001,.03)+.5*flt(noise(.15),[900,3500],'band')*ad(.15,.001,.012))
+for d in(.42,.64,.86): add(fx,gk(),A[8]['in']+d,.6)      # knock on glass
+sting(A[8]['in']+.95,.04)
+bz=np.sin(2*np.pi*120*tt(T-A[8]['at']-.02))*(rng.random(len(tt(T-A[8]['at']-.02))//2400+1).repeat(2400)[:len(tt(T-A[8]['at']-.02))]>.6);add(fx,fade(flt(bz,2500,'low'),.05,.2),A[8]['at'],.05)
 def radio(i,x,b):
-    seg={2:('one',None),4:('i',None)}.get(i)
+    seg={}.get(i)
     if not seg: return x
     k=int((A[i][seg[0]]-b['v']-.03)*SR);y=x.copy();z=flt(np.concatenate([np.zeros(2000),x[k:]])[2000:],[450,3000],'band');z=np.tanh(z/abs(z).max()*3)*abs(x).max()*.75
     y[k:]=z;return y
