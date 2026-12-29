@@ -1,11 +1,25 @@
-{"lines":[
-"Something in this freezer is alive. And it wants to get out.",
-"Rule two says, never open it. But Mia feels sorry for it.",
-"She pulls the door. Ice, smoke, and two tiny eyes.",
-"It is a pickle. A very small, very cold pickle.",
-"He whispers, close the door. Or somebody will eat me.",
-"Then the lights go out. A giant hand comes through the window.",
-"But the giant does not eat him. He hugs him. They are best friends.",
-"So that is why he always orders his burger with no pickles.",
-"Rule three. If you see yourself at the door, do not let her in."],
-"gaps":[0.3,0.3,0.35,0.35,0.35,0.35,0.4,0.45,1.4],"voice":1}
+{
+"lines": [
+"Mia is inside. But Mia is also outside.",
+"The other one copies everything. Left hand. Right hand. Silly dance.",
+"Then Mia stops. But the other one keeps dancing.",
+"Look at her name tag. The letters are backwards.",
+"She is not a monster. She is a reflection. And she is tired.",
+"All her life, she had to copy. She only wants one night off.",
+"Mia opens the door. And the work goes twice as fast.",
+"But then Mia looks in the mirror. And nobody looks back.",
+"Rule four. Never leave a mirror empty. Something else will move in."
+],
+"gaps": [
+0.3,
+0.25,
+0.4,
+0.3,
+0.3,
+0.3,
+0.3,
+0.45,
+1.4
+],
+"voice": 1
+}

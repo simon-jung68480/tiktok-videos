@@ -1,8 +1,8 @@
 # Plan (live state)
 
-Current: The Last Stage is finished (season 1, 5 parts). Series B = Night Shift at Block Burger (next: part 3). New series A = Floor Minus One (next: part 1). Next post: Night Shift, part 3; then Floor Minus One, part 1.
+Current: The Last Stage is finished (season 1, 5 parts). Series B = Night Shift at Block Burger (next: part 4). New series A = Floor Minus One (next: part 1). Next post: Floor Minus One, part 1; then Night Shift, part 4.
 
-Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped; the monster in the freezer is a tiny pickle, the giant's best friend (that is why he orders no pickles); there is no thief, the tower is turning itself into a bridge.
+Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped; the monster in the freezer is a tiny pickle, the giant's best friend (that is why he orders no pickles); there is no thief, the tower is turning itself into a bridge; the double at the door is Mia's own tired reflection, who wants one night off.
 
 Lessons: none yet (5 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
 
@@ -13,6 +13,10 @@ To test: Night Shift 2 is shorter (31.6 s), opens on the knocking freezer with n
 Done: Last Stage 4 opens on a fall, with no set-up shot; compare its average watched with parts 1 to 3.
 
 Results read on 29 December 2026, about 06:10 UTC, from Windsor's cache (views / average watched / full watched): Last Stage 1: 654 / 7.3 s / 11.2%. 2: 180 / 9.7 s / 11.3%. 3: 175 / 6.6 s / 5.7%. 4: 218 / 5.7 s / 7.1%. Night Shift 1: 214 / 6.1 s / 9.1%. Night Shift 2: not counted yet (0). Still no viewer comment with an idea.
+
+Results read on 29 December 2026, about 12:10 UTC, from Windsor's cache (views / average watched / full watched): Last Stage 1: 654 / 7.3 s / 11.2%. 2: 180 / 9.5 s / 11.0%. 3: 178 / 6.5 s / 5.5%. 4: 1,122 / 2.3 s / 2.2%. 5: 44 / 3.6 s / 1.7% (6 h old). Night Shift 1: 1,878 / 2.0 s / 1.6%. Night Shift 2: 2,515 / 3.5 s / 3.3%. No viewer idea in the comments.
+Second reading: Night Shift gets the most views of the stories, well above the account's median: a second season is allowed. When views rise, the average watched drops to 2 to 3.5 s: most people leave in the first two seconds. The first two seconds are the thing to work on.
+To test: Night Shift 3 opens on two identical Mias face to face through the glass, half warm, half blue, with the question WHICH ONE IS REAL? on screen from the first frame. 30.8 s, about 25 shots. Compare its average watched with 3.5 s (part 2) at a similar age.
 
 ## Planning rules
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
@@ -49,6 +53,8 @@ Source files to reuse: `series/last-stage/` (now part 5; part 4 is in the git hi
 Cast and look: Mia (red cap and apron, teal shirt, headset, black ponytail), Bob the giant burger-headed roof statue (red jacket, white gloves; huge but polite). Voice 1. Counter: the clock. Sets: kitchen with the drive through window, freezer door, night street with the neon sign. Source files to reuse: `series/night-shift/` (scenes.js, audio.py, script.json).
 1. (published 28 December 2026) Rule 1: never answer the drive through after midnight. Mia laughs and answers. The camera shows nobody; the voice says look up; the roof statue is gone and is at the window. He only wants a burger with no pickles, and wishes her good luck with rule 2. Ends at 1:00 AM: rule 2, never open the freezer, and the freezer is knocking.
 2. (published 29 December 2026) Rule 2: never open the freezer. Something alive knocks, Mia opens: a very small, very cold pickle with a red scarf, who is afraid to be eaten. The lights go out, the giant's hand takes him through the window, and hugs him: they are best friends, that is why he always orders with no pickles. Ends at 2:00 AM: rule 3, if you see yourself at the door, do not let her in; a second Mia smiles and waves behind the glass.
-Open question: who is the other Mia?
-To do, 2 to 4 episodes: rule 3 (idea: the other Mia comes from 6 AM and is the one who wrote the rules), why the rules exist, then a real ending at 6 AM.
+3. (published 29 December 2026, about 12:25 UTC, 30.8 s) Rule 3. Mia is inside and also outside: the other one copies every move, then Mia stops and she keeps dancing. Her name tag reads AIM: she is Mia's reflection, tired of copying, and only wants one night off. Mia opens the door and the two of them work twice as fast. But Mia's mirror is now empty. Ends at 3:00 AM: rule 4, never leave a mirror empty, something else will move in; a big dark shape with a red cap grins and knocks from inside the mirror. Comment suggested to pin: "Did you spot the name tag before she said it? 🪞"
+Open question: what moved into the mirror?
+To do, 1 to 3 episodes: rule 4 (the shape in the mirror), who wrote the rules and why, then a real ending at 6 AM. The reflection (AIM tag) is still in the restaurant and must go home.
+New in the source files (part 3, they replace part 2, which is in the git history): name tags on both Mias, `mia2.scale.x=-1` with `mir()` for a true mirror copy, `dance`, sets `spl` (split view inside and outside, camera on +x) and `wc` (washroom with a mirror), `shd` the dark shape, `note`, `buns` stack, door that opens (`dr.d`), paper `pm[4]` rule 4. The end of audio.py now has a peak limiter: check the peak on the finished MP4, not only on mix.wav.
 New in the source files (part 2, they replace part 1, which is in the git history): `pik` the pickle, `mia2` the double, sets `ice` (inside the freezer) and `dr` (front door), `hearts`, papers `pm[2]` rule 3 and `pm[3]` order.
