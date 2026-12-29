@@ -1,8 +1,8 @@
 # Plan (live state)
 
-Current: The Last Stage is finished (season 1, 5 parts). Series B = Night Shift at Block Burger (next: part 4). New series A = Floor Minus One (next: part 1). Next post: Floor Minus One, part 1; then Night Shift, part 4.
+Current: series A = Floor Minus One (part 1 published, next: part 2). Series B = Night Shift at Block Burger (next: part 4). The Last Stage is finished (season 1, 5 parts). Next post: Night Shift, part 4; then Floor Minus One, part 2.
 
-Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped; the monster in the freezer is a tiny pickle, the giant's best friend (that is why he orders no pickles); there is no thief, the tower is turning itself into a bridge; the double at the door is Mia's own tired reflection, who wants one night off.
+Twists used: winner replaces the sign holder; hidden message on the back; one winner too many; the villain is a lonely kid; the viewer is player four; the customer is the restaurant's own roof statue; the last stage is stage one, going back for the player who never jumped; the monster in the freezer is a tiny pickle, the giant's best friend (that is why he orders no pickles); there is no thief, the tower is turning itself into a bridge; the double at the door is Mia's own tired reflection, who wants one night off; the ocean behind the lift is the goldfish bowl in the lobby, the lift made Ben tiny.
 
 Lessons: none yet (5 posts; too few views to conclude). Watch time of The Last Stage 1 to 3 is 5 to 10 s out of 35, under a third: strong image in the first second, shots of 1 to 2 s.
 
@@ -18,6 +18,10 @@ Results read on 29 December 2026, about 12:10 UTC, from Windsor's cache (views /
 Second reading: Night Shift gets the most views of the stories, well above the account's median: a second season is allowed. When views rise, the average watched drops to 2 to 3.5 s: most people leave in the first two seconds. The first two seconds are the thing to work on.
 To test: Night Shift 3 opens on two identical Mias face to face through the glass, half warm, half blue, with the question WHICH ONE IS REAL? on screen from the first frame. 30.8 s, about 25 shots. Compare its average watched with 3.5 s (part 2) at a similar age.
 
+Results read on 29 December 2026, about 18:10 UTC (views / average watched / full watched): Last Stage 1: 654 / 7.3 s / 11.2%. 2: 180 / 9.5 s / 11.0%. 3: 178 / 6.5 s / 5.5%. 4: 1,260 / 2.9 s / 3.3%. 5: 44 / 3.6 s / 1.7%. Night Shift 1: 2,111 / 2.3 s / 1.9%. Night Shift 2: 3,765 / 4.3 s / 4.5%. Night Shift 3: 90 / 6.7 s / 14.7% (6 h old, under 100 views: too early to conclude). Variety posts: light 5,053 / 4.4 s; rings 3 / 4.5 s; odd one out 88 / 6.7 s. No viewer idea in the comments.
+Third reading: Night Shift 2, with no set-up and shorter shots, is watched almost twice as long as part 1 (4.3 s against 2.3 s) with more views. Keep: action from the first frame, about 31 to 33 s.
+To test: Floor Minus One 1 opens on a giant eye behind the lift door with the question WOULD YOU GET OUT? on screen. 32.9 s. Compare its average watched with 4.3 s (Night Shift 2) at a similar age.
+
 ## Planning rules
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
 - Alternate two series, A and B, from one post to the next, so that the account never depends on one story. When one ends, the next in the bank takes its place. Pick a different genre from the one still running.
@@ -31,7 +35,7 @@ To test: Night Shift 3 opens on two identical Mias face to face through the glas
 ## Bank
 1. **The Last Stage** (mystery obby, season 1 finished). Counter: stage or players.
 2. **Night Shift at Block Burger** (funny-creepy, running). A new worker gets a list of odd rules; each episode one rule is broken. Counter: the clock, 12 AM to 6 AM.
-3. **Floor Minus One** (adventure). A lift with a button that should not exist; each floor is a new world. Counter: floor number.
+3. **Floor Minus One** (adventure, running). A lift with a button that should not exist; each floor is a new world. Counter: floor number.
 4. **One Block Island** (survival). A player starts on a single block in an empty sea and must grow it. Counter: blocks.
 5. **Admin for a Day** (comedy). A beginner gets admin powers by mistake, and each command goes wrong. Counter: players online.
 6. **The Trade** (challenge). From one wooden stick to a castle, one swap at a time; each trader hides something. Counter: value.
@@ -48,6 +52,14 @@ To test: Night Shift 3 opens on two identical Mias face to face through the glas
 5. (published 29 December 2026, about 06:20 UTC, 35.7 s) The four run up to stop the thief and find no monster: the tower is folding its own stages down into a bridge. The thousands who ran past turn around and come back. Max's old sign, DO NOT TAKE THE TROPHY, becomes NEVER CLIMB ALONE. The gate of the last stage opens for everyone. Real ending, no open question. Comment suggested to pin: "Tag the one you'd never climb without 🌉"
 A second season only if the views say so: new place, new problem.
 Source files to reuse: `series/last-stage/` (now part 5; part 4 is in the git history). Voice 6. New in part 5: `brg` numbered bridge with `lay(f)` (slabs that drop or fold), `crowd(t,f)` up to 150 running or cheering players, `LG` big gate that opens, `st` endless stairs, `torn` broken summit, `bsg` sign whose words appear one by one, `cs` sea of clouds.
+
+## Floor Minus One so far
+Cast and look: Ben, a small lift boy (yellow uniform, navy cap with gold band, red shoes, BEN tag), the goldfish (huge, orange, friendly). Voice 9. Counter: the floor plate (FLOOR -1). Main set: teal and brass lift cabin. Each floor is a new world.
+1. (published 29 December 2026, about 18:26 UTC, 32.9 s) Ben presses a button that should not exist, minus one. The doors open on an ocean that does not fall in; a giant eye looks at him. He is pulled in; the monster opens its mouth and only blows him an air bubble. He swims into a wall of glass: the ocean is the fish bowl in the hotel lobby, the monster is a goldfish, Ben is smaller than a key. He presses up, the lift goes down: minus two, a world of giant toy blocks, a sign WELCOME BACK BEN, and a dark bear with yellow eyes rises behind it. Comment suggested to pin: "Would you press minus two? 🛗"
+Open question: who knows Ben's name, and why "back"?
+Idea for the season (4 more parts, can change): the floors are things Ben has forgotten. 2: the toy world, the bear is his own lost teddy. 3 and 4: two more forgotten things, each giving him one piece of who built the lift. 5: the lowest floor, real ending, and he comes back up to his own size.
+Source files to reuse: `series/floor-minus-one/` (scenes.js, audio.py, script.json; prep.py and tts.py are the skill's own). `cab` lift with `door(q)`, `pan` button panel and `inds` floor display, `wat` standing water, `sea`, `bowl`, `lob` lobby (all at one scale, so the camera can pull straight out of the bowl), `key`, `f2` toy world with `f2.sg` sign and `f2.bg` bear, `fish` with `fsh(t,mouth)`, `airOn()` head bubble.
+Voice note: "Ben" at the start of a line was heard as "then"; put a word before it.
 
 ## Night Shift at Block Burger so far
 Cast and look: Mia (red cap and apron, teal shirt, headset, black ponytail), Bob the giant burger-headed roof statue (red jacket, white gloves; huge but polite). Voice 1. Counter: the clock. Sets: kitchen with the drive through window, freezer door, night street with the neon sign. Source files to reuse: `series/night-shift/` (scenes.js, audio.py, script.json).
