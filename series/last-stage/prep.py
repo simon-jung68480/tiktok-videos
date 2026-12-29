@@ -10,7 +10,9 @@ for o,g in zip(n,gaps):
     m={'three':{'hundred':'300'}}
     while i<len(L):
         w,a=L[i]
-        if w in m and i+1<len(L) and L[i+1][0] in m[w]: out.append([m[w][L[i+1][0]],a]); i+=2
+        if w=='ninety' and i+1<len(L) and re.sub('[.,]','',L[i+1][0]) in('nine','eight'):
+            x=L[i+1][0]; out.append(['9'+('9' if x.startswith('nine') else '8')+('.' if x[-1]=='.' else ''),a]); i+=2
+        elif w in m and i+1<len(L) and L[i+1][0] in m[w]: out.append([m[w][L[i+1][0]],a]); i+=2
         else: out.append([w,a]); i+=1
     e=s+o['dur']
     ch=[];c=[]

@@ -18,66 +18,72 @@ def bass(f,d):t=tt(d);return flt(2*((f*t)%1)-1,380,'low')*fade(np.ones(len(t)),.
 mid=lambda n:440*2**((n-69)/12)
 nb=round(T/.461);beat=T/nb
 A=[b['a'] for b in B]
-soft0,joy=B[3]['s'],A[7]['tower']-.05
-gone=A[8]['but']-.05
+soft0,joy=B[3]['s'],B[5]['s']
+calm0,calm1=B[7]['s'],A[7]['never']-.1
 ch=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]
 for i in range(nb):
     t=i*beat;c=ch[(i//4)%4]
-    on=t<A[2]['land'] or A[4]['thousands']-.1<=t<A[4]['nobody'] or joy<=t<gone
-    drop=True
-    if t>=joy: c=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]][(i//4)%4]
-    if on and drop:
+    on=t<A[1]['but']-.1 or A[2]['landing']-.1<=t<B[3]['s'] or A[4]['every']-.15<=t<calm0 or A[7]['alone']-.05<=t<T-1.0
+    if t>=A[3]['the']: c=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]][(i//4)%4]
+    if on:
         add(mus,kick,t,.75); add(mus,hat,t+beat/2,.16,.3)
         if i%2: add(mus,clap,t,.28)
         add(mus,bass(mid(c[0]-24),beat*.46),t,.34); add(mus,bass(mid(c[0]-24),beat*.4),t+beat/2,.28)
         for k in range(4): add(mus,pl(mid([c[0],c[1],c[2],c[1]+12][k]+12)),t+k*beat/4,.12,(-.4,.4)[k%2])
-for i in range(nb*2):
-    t=i*beat/1
-    if soft0<=t<A[7]['leap']-.3 and not(A[4]['thousands']-.1<=t<A[4]['nobody']):
-        c=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]][(i//4)%4]
-        d=1.4;x=tt(d);f=mid(c[(0,2,1,3)[i%4]]+12);add(mus,(np.sin(2*np.pi*f*x)+.3*np.sin(4*np.pi*f*x))*ad(d,.004,.35),t,.2,(-.3,.3)[i%2])
+    elif t>=B[3]['s'] and t<T-1.0:
+        c=[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]][(i//4)%4]
+        d=1.4;x=tt(d);f=mid(c[(0,2,1,3)[i%4]]+12);add(mus,(np.sin(2*np.pi*f*x)+.3*np.sin(4*np.pi*f*x))*ad(d,.004,.35),t,.22,(-.3,.3)[i%2])
+for n in(48,60,64,67,72): x=tt(1.2);add(mus,fade(np.sin(2*np.pi*mid(n)*x)*np.exp(-x/.7),.01,.4),T-1.2,.13)
 def drone(t0,t1,notes,g):
     t=tt(t1-t0);x=sum(np.sin(2*np.pi*mid(n)*t+.6*np.sin(2*np.pi*(4+j*.7)*t))for j,n in enumerate(notes))+flt(rng.standard_normal(len(t)),200,'low')*2;add(mus,fade(x,.4,.3),t0,g)
-drone(0,B[1]['s'],[33,45,51],.09);drone(A[1]['and'],B[2]['s'],[31,43,49],.08);drone(B[3]['s'],A[4]['thousands'],[45,52,57,60],.07);drone(A[4]['nobody'],B[5]['s'],[41,53,56],.08);drone(B[5]['s'],A[7]['leap']-.2,[48,55,60],.07);drone(gone,T,[29,41,47,48],.13)
+drone(0,A[1]['but'],[33,45,51],.09);drone(A[1]['but'],A[2]['landing'],[31,43,49],.1);drone(B[3]['s'],A[4]['every'],[48,55,60],.07);drone(calm0,A[7]['alone'],[48,55,64],.07)
 hb=sweep(70,42,.16)*ad(.16,.004,.06)
 def beatH(t,e,d):
     while t<e: add(fx,hb,t,.8);add(fx,hb,t+.19,.55);t+=d
-beatH(A[6]['jump']-.1,A[6]['we'],.42);beatH(B[7]['s'],A[7]['leap'],.42);beatH(gone,T-.3,.7)
+beatH(A[1]['but'],A[2]['landing']-.2,.5)
 wh=flt(noise(.32),[500,4000],'band')*np.sin(np.pi*tt(.32)/.32)**2
 for b in B[1:]: add(fx,wh,b['s']-.17,.4)
 boom=sweep(110,28,1.3,.5)*ad(1.3,.003,.45); jump=sweep(260,720,.16)*ad(.16,.005,.09)
 pop=sweep(500,180,.09)*ad(.09,.002,.04)
 add(fx,boom,.02,.9)
 air=lambda t0,t1,g:add(fx,fade((lambda x:x/abs(x).max())(flt(noise(t1-t0),[250,2200],'band')),.12,.12),t0,g)
-air(0,A[0]['in'],.3);air(A[1]['and']-.05,B[2]['s'],.3)
-for x in(A[0]['in'],A[2]['one']-.1,A[2]['right'],A[3]['a'],A[3]['too'],A[5]['instead'],A[6]['we'],A[8]['it']): add(fx,wh,x-.2,.25)
+air(0,B[1]['s'],.35);air(B[2]['s'],A[2]['landing'],.35)
+for x in(A[0]['block'],A[1]['but'],A[2]['landing']-.05,A[3]['the'],A[3]['changing'],A[4]['then'],A[5]['now'],A[5]['wide'],A[6]['they'],A[6]['around']+.65,A[7]['and'],A[8]['so']): add(fx,wh,x-.2,.28)
 def sting(t0,g):
     for f in(622,659,932,988):x=np.sin(2*np.pi*f*tt(.9)*(1+.004*np.sin(2*np.pi*7*tt(.9))));add(fx,fade(x,.01,.6),t0,g)
 
-for k in range(12): add(fx,pop,A[0]['game']+k*.055,.35,rng.uniform(-.6,.6))            # tiles drop
-add(fx,boom,A[0]['game'],.6);add(fx,sweep(900,160,.7)*fade(np.ones(int(.7*SR)),.02,.3),A[0]['floor']+.05,.18)
-for k,n in enumerate([67,72,76,79]): add(fx,pl(mid(n),.6),A[1]['open']+k*.07,.3)
-add(fx,boom,A[1]['open'],.6);add(fx,sweep(1100,130,.9)*fade(np.ones(int(.9*SR)),.02,.4),A[1]['and']-.05,.2)
-for x in(A[1]['ninety'],A[1]['fifty']): add(fx,wh,x-.05,.7);add(fx,pl(mid(84),.4),x+.05,.25)
-for k in range(3): add(fx,boom,A[2]['land']+.08+k*.09,.8,(-.5,0,.5)[k])
-for k,n in enumerate([72,67]): add(fx,pl(mid(n),.6),A[2]['one']+k*.14,.3)
-for k in range(7): add(fx,flt(noise(.05),[2000,6000],'band')*ad(.05,.002,.015),A[3]['a']+k*.13,.12)   # shiver
-for k,n in enumerate([76,72,69]): add(fx,pl(mid(n),.7),A[3]['scared']+k*.16,.2)
-for k in range(6): add(fx,pl(mid(88),.15),B[4]['s']+.1+k*.25,.25,(-.3,.3)[k%2])         # clock ticks
-for k in range(11): add(fx,flt(noise(.07),[300,2500],'band')*ad(.07,.002,.02),A[4]['thousands']+k*.13,.4,rng.uniform(-.6,.6))
-for k in range(3): add(fx,jump,A[4]['thousands']+.2+k*.45,.2)
-for k,n in enumerate([72,76,79]): add(fx,pl(mid(n),.6),A[5]['around']+k*.07,.28)
-add(fx,sweep(300,500,.3)*ad(.3,.05,.12),A[6]['arms'],.15)
-add(fx,sweep(260,760,.5)*ad(.5,.01,.25),A[7]['leap']-.1,.35);add(fx,wh,A[7]['leap'],.5)
-add(fx,pop,A[7]['and']+.5,.6)
-add(fx,boom,joy,.9)
+thud=sweep(130,42,.35,.5)*ad(.35,.002,.12)
+steps=flt(noise(.07),[300,2500],'band')*ad(.07,.002,.02)
+chime=lambda t0,ns,g=.3,d=.07:[add(fx,pl(mid(n),.6),t0+k*d,g) for k,n in enumerate(ns)]
+for k in range(16): add(fx,pop,.1+k*.16,.35,rng.uniform(-.7,.7))
+r=flt(noise(B[1]['s']),140,'low');add(fx,fade(r/abs(r).max(),.05,.4),0,.6);add(fx,boom,A[0]['block']-.06,.7)
+for k in range(11): add(fx,steps,B[1]['s']+k*.16,.4,(-.4,.4)[k%2])
+sting(A[1]['but'],.04)
+for k,n in enumerate([64,60]): add(fx,pl(mid(n),.5),A[1]['no']+k*.2,.25)
+for k in range(12): add(fx,pop,B[2]['s']+k*.15,.35,rng.uniform(-.7,.7))
+L=A[2]['landing']+.02
+for k in range(13):
+    if L+k*.125<B[3]['s']: add(fx,thud,L+k*.125,.7);add(fx,pl(mid([60,62,64,67,69,72,74,76,79,81,84,86,88][k]),.4),L+k*.125,.22)
+chime(A[3]['stealing'],[72,76,79],.25);add(fx,boom,A[3]['the'],.6)
+for k in range(14): add(fx,pop,A[3]['the']+.1+k*.16,.28,rng.uniform(-.7,.7))
+add(fx,sweep(500,180,.5)*fade(np.ones(int(.5*SR)),.02,.1),A[4]['folds']+.1,.15)
+S1,S2=A[4]['down']+.1,A[4]['98']+.5
+for x in(S1,S2): add(fx,boom,x,1);add(fx,thud,x,.9)
+chime(S2+.03,[72,76,79],.28)
+for k in range(32): add(fx,thud if k%2==0 else pop,A[4]['every']+.04+k*.042,.4,rng.uniform(-.5,.5));add(fx,pl(mid(60+[0,2,4,7,9][k%5]+12*(k//5%3)),.2),A[4]['every']+.04+k*.042,.1)
+add(fx,wh,B[5]['s'],.4)
 sp=lambda t0,g:[add(fx,pl(rng.uniform(1400,3400),.12),t0+rng.uniform(0,.9),g,rng.uniform(-.8,.8)) for _ in range(28)]
-sp(joy,.06);sp(A[7]['up'],.05);sp(B[8]['s'],.04)
-for k,n in enumerate([60,64,67,72,76,79,84,88]): add(fx,pl(mid(n),.6),joy+k*.11,.36)
-for k,n in enumerate([76,79,84]): add(fx,pl(mid(n),.6),A[8]['someone']+k*.07,.25)
-sting(gone,.05);add(fx,boom,gone,.6)
-r=flt(noise(T-A[8]['now']),140,'low');add(fx,fade(r/abs(r).max(),.4,.6),A[8]['now'],.7)
-add(fx,boom,A[8]['now']+.18,.9);sting(A[8]['gone'],.06);add(fx,boom,A[8]['gone'],1.0)
+add(fx,boom,A[5]['now'],.9);chime(A[5]['now'],[60,64,67,72,76,79,84],.32,.09);sp(A[5]['now'],.05)
+for k in range(13): add(fx,steps,B[6]['s']+k*.13,.4,rng.uniform(-.6,.6))
+chime(A[6]['turn'],[72,76,79],.28,.12)
+t0=A[6]['around']+.6;add(fx,boom,t0,.6)
+for k in range(24): add(fx,steps,t0+k*.045,.35,rng.uniform(-.8,.8))
+for k in range(5): add(fx,wh,A[7]['and']+k*.16,.22)
+add(fx,thud,A[7]['and']+.9,.9)
+for w,n in(('never',67),('climb',72),('alone',76)): add(fx,thud,A[7][w]-.03,.8);add(fx,pl(mid(n),.6),A[7][w]-.03,.38)
+chime(A[7]['alone']+.12,[79,84],.25)
+add(fx,sweep(90,240,.8)*fade(np.ones(int(.8*SR)),.1,.3),A[8]['is']-.35,.2);add(fx,boom,A[8]['open'],.8);chime(A[8]['open'],[72,76,79,84,88],.32);sp(A[8]['open'],.06);sp(A[8]['so'],.05)
+chime(A[8]['with']+.5,[72,79,84,88],.3,.1)
 for i,b in enumerate(B):
     x,sr=sf.read(f'n{i}.wav');x=resample_poly(x,2,1);j=int(b['v']*SR);x=x[:N-j];vo[j:j+len(x)]+=x
 vo=flt(vo,80,'high');vo/=abs(vo).max();vo=np.tanh(vo*1.7)*.8
