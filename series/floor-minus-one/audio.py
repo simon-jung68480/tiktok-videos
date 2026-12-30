@@ -19,14 +19,14 @@ mid=lambda n:440*2**((n-69)/12)
 
 A=[b['a'] for b in B]
 nb=round(T/.5357);beat=T/nb   # chase then warm, 112 bpm, 6/8 feel in the deep, marimba on land
-def on(t): return t<A[1]['the'] or (A[1]['a']-.1<=t<B[3]['s']+.55) or (A[6]['their']-.1<=t<A[7]['drawing']-.1)
-def soft(t): return (A[4]['tag']-.05<=t<A[6]['their']-.1) or (A[7]['drawing']-.1<=t<A[8]['he'])
-R1=[50,57,55,57];SC1=[74,78,81,83,86,83,81,78]
+def on(t): return B[4]['s']-.05<=t<B[4]['s']+3.0 or t<A[0]['into']
+def soft(t): return (B[1]['s']<=t<A[3]['giant']) or (A[5]['them']-.1<=t<A[8]['minus']-.15)
+R1=[53,60,58,60];SC1=[77,81,84,86,89,86,84,81]
 mar=lambda f,d=.35:(np.sin(2*np.pi*f*tt(d))+.35*np.sin(2*np.pi*f*3.93*tt(d))*np.exp(-tt(d)*30))*ad(d,.002,.1)
 for i in range(nb):
     t=i*beat;r=R1[(i//4)%4]
     if on(t):
-        chase=t<B[3]['s']+1
+        chase=t>5
         if chase and i%2: add(mus,kick,t,.5)
         add(mus,kick,t,.55) if i%2==0 else add(mus,clap,t,.2)
         add(mus,hat,t+beat*.5,.15,.3)
@@ -35,17 +35,17 @@ for i in range(nb):
         add(mus,mar(mid(r+12)),t,.16)
     elif soft(t):
         add(mus,bass(mid(r-12),beat*.5),t,.25)
-        add(mus,mar(mid(SC1[(i*3)%8]-12)),t+beat*.5,.2,.3)
+        add(mus,mar(mid(SC1[(i*3)%8]-12)),t+beat*.5,.24,.3);add(mus,mar(mid(SC1[(i*3+4)%8])),t,.16,-.3);add(mus,hat,t+beat*.5,.07,.2)
 def drone(t0,t1,notes,g):
     t=tt(t1-t0);x=sum(np.sin(2*np.pi*mid(n)*t+.6*np.sin(2*np.pi*(1.2+j*.4)*t))for j,n in enumerate(notes))+flt(rng.standard_normal(len(t)),200,'low')*2;add(mus,fade(x,.3,.3),t0,g)
-drone(A[1]['the'],A[1]['a']-.1,[38,50,57],.12);drone(A[3]['end'],A[4]['very'],[31,43,49],.14);drone(A[4]['very'],A[4]['tag'],[38,50,57],.1);drone(A[8]['he'],A[8]['minus'],[33,45,51],.13);drone(A[8]['minus'],T,[38,50,57,61],.12)
+drone(A[3]['giant'],B[4]['s'],[29,41,47],.15);drone(B[5]['s']-.3,A[5]['them'],[31,43,49],.13);drone(A[8]['minus']-.1,T,[36,48,55,59],.12);drone(A[8]['and'],T,[60,66],.03)
 hb=sweep(70,42,.16)*ad(.16,.004,.06)
 def beatH(t,e,d):
     while t<e: add(fx,hb,t,.8);add(fx,hb,t+.19,.55);t+=d
-beatH(A[3]['end']+.2,B[4]['s']+.1,.5);beatH(A[8]['and']-.5,A[8]['turns']-.1,.55)
+beatH(A[3]['giant'],A[3]['comes'],.45);beatH(B[5]['s']+.1,A[5]['hunting']-.3,.45);beatH(A[8]['and'],T-1.1,.6)
 wh=flt(noise(.32),[500,4000],'band')*np.sin(np.pi*tt(.32)/.32)**2
 for b in B[1:]: add(fx,wh,b['s']-.17,.32)
-for x in(A[0]['chasing'],A[1]['him'],A[1]['a'],A[2]['climbs']-.2,A[2]['but'],A[3]['and'],A[3]['paw'],A[4]['and'],A[5]['on'],A[5]['ben'],A[6]['their'],A[7]['and'],A[7]['drawing'],A[8]['he'],A[8]['drawing']): add(fx,wh,x-.2,.2)
+for x in(A[0]['into'],A[1]['and'],A[2]['with'],A[3]['comes'],A[3]['eats'],A[4]['they'],A[4]['but'],A[5]['hunting'],A[5]['only'],A[6]['there'],A[7]['torn'],A[7]['one'],A[8]['minus'],A[8]['his'],A[8]['and']): add(fx,wh,x-.2,.2)
 boom=sweep(110,28,1.3,.5)*ad(1.3,.003,.45)
 def sting(t0,g):
     for f in(622,659,932,988):x=np.sin(2*np.pi*f*tt(.9)*(1+.004*np.sin(2*np.pi*7*tt(.9))));add(fx,fade(x,.01,.6),t0,g)
@@ -69,40 +69,41 @@ clk=lambda:np.sin(2*np.pi*900*tt(.05))*ad(.05,.001,.01)+.5*flt(noise(.05),[1500,
 def door_(t0): add(fx,fade(flt(noise(.55),[300,2200],'band'),.1,.2),t0,.09)
 def scrib(t0,d,g):   # crayon on paper
     t=tt(d);add(fx,flt(noise(d),[1800,6500],'band')*np.abs(np.sin(2*np.pi*5.5*t))**1.5*fade(np.ones(len(t)),.02,.05),t0,g)
-# 1
-add(fx,boom,0,.8);add(fx,growl(.9,85,60),.02,.5);stomps(0,B[1]['s'],8.5,.75);steps(0,B[1]['s'],15,.16)
+
+def rub(t0,t1,g):   # rubber on paper, in time with the picture (26 rad/s)
+    d=t1-t0;t=tt(d);q=np.abs(np.sin(13*(t0+t)))**1.2
+    add(fx,flt(noise(d),[350,2600],'band')*q*fade(np.ones(len(t)),.03,.06),t0,g)
+    k=int(np.ceil(t0*13/np.pi))
+    while k*np.pi/13<t1: add(fx,sweep(420,560,.09)*ad(.09,.02,.04),k*np.pi/13,g*.35,(-.3,.3)[k%2]);k+=1
+pop=lambda t0,f=500,g=.3:add(fx,sweep(f,f*2.2,.1)*ad(.1,.004,.04),t0,g)
+crash=flt(noise(1),[300,6000],'band')*ad(1,.002,.2)
+# 1 the crayon line sweeps over him
+scrib(0,A[0]['into']-.05,.26);add(fx,fade(sweep(300,1500,1.2),.05,.2),.05,.1);h=A[0]['into']-.02;add(fx,boom,h,.7);bell([77,84,89],h,.24);pop(h,350)
 # 2
-door_(B[1]['s']+.05);ding(B[1]['s']+.05,78);add(fx,boom,A[1]['him']+.05,.8);add(fx,growl(.8,60,95),A[1]['him']+.08,.55)
-stomps(A[1]['a'],B[2]['s'],8.5,.5)
+scrib(B[1]['s']+.1,.4,.1);door_(A[1]['and']);door_(A[1]['and']+.35)
+for q in range(2): pop(A[1]['he']+q*.39,260,.2)
+g0=A[1]['stuck']+.3;add(fx,thud,g0,1);ding(g0+.02,74)
 # 3
-stomps(B[2]['s'],A[2]['climbs']-.25,8.5,.7);steps(B[2]['s'],A[2]['climbs']-.25,15,.2)
-c0=A[2]['climbs']-.25;c1=A[2]['but']-.05
-for q in range(1,5):
-    tq=c0+(c1-c0)*(q-.4)/4.2
-    if tq<c1: add(fx,sweep(300+q*60,620+q*110,.13)*ad(.13,.005,.05),tq-.12,.24);add(fx,sweep(190+q*25,120,.09)*ad(.09,.001,.03),tq+.03,.5)
-stomps(A[2]['but'],B[3]['s'],10,.85);steps(A[2]['but'],B[3]['s'],15,.16);add(fx,growl(.9,65,105),A[2]['is'],.5)
+scrib(B[2]['s']+.05,.35,.12);bell([84,89],A[2]['waves'],.24,.12);pop(A[2]['blue'],420,.28);pop(A[2]['blue']+.17,560,.28);bell([81,84,89],A[2]['cap'],.18)
 # 4
-e=A[3]['end']+.05;add(fx,boom,e,.8);sting(e,.06);add(fx,fade(sweep(500,120,.9),.05,.2),A[3]['paw'],.12)
-add(fx,growl(.8,75,55),A[3]['and'],.45)
+g0=A[3]['giant'];add(fx,fade(rum[:int(1.2*SR)],.3,.2),g0,.8);add(fx,fade(sweep(1100,140,.5),.05,.1),A[3]['down']-.4,.16)
+g0=A[3]['down']+.1;add(fx,boom,g0,1);add(fx,crash,g0,.25);sting(g0,.06);rub(A[3]['eats']-.07,B[4]['s']-.1,.5)
 # 5
-h=A[4]['touches']+.12;add(fx,sweep(160,80,.2)*ad(.2,.004,.06),h,.6)
-for q in range(2): add(fx,sweep(240,300,.1)*ad(.1,.008,.04),A[4]['very']+.19+q*.785,.28)
-g0=A[4]['tag']-.06;bell([74,78,81,86,90],g0,.28);add(fx,boom,g0,.35);add(fx,sweep(400,1300,.12)*ad(.12,.003,.05),g0,.3)
+rub(B[4]['s'],A[4]['they']-.08,.5);rub(A[4]['they']-.05,A[4]['but'],.34);steps(A[4]['they'],A[4]['ends'],14,.24)
+g0=A[4]['ends'];add(fx,sweep(1500,600,.3)*ad(.3,.01,.12),g0,.2);add(fx,stp,g0+.05,.5);add(fx,fade(sweep(700,200,.6),.05,.2),g0+.1,.1)
 # 6
-add(fx,thud,B[5]['s']+.02,.6);scrib(A[5]['on'],.5,.1);scrib(A[5]['crayon'],.45,.13);bell([81,86],A[5]['ben'],.28,.1)
+add(fx,boom,B[5]['s']+.1,.9);add(fx,fade(rum,.05,.4),B[5]['s'],.5);pop(A[5]['hunting']-.2,300,.35);bell([77,81,84],A[5]['them']-.05,.24);rub(A[5]['only']-.2,B[6]['s'],.42)
 # 7
-bell([74,78,81,85],A[6]['lost'],.2,.12);t=A[6]['their']-.1;add(fx,sweep(1400,500,.4)*ad(.4,.02,.2),t,.14)
-steps(t,B[7]['s'],13,.18)
-for q,nn in enumerate((86,83,79,83,86,90)): add(fx,pl(mid(nn),.7),t+.1+q*.22,.13,.3)
+rub(B[6]['s'],A[6]['there']-.06,.45);bell([72,77,81,84,89,93],A[6]['there']-.04,.27,.06);add(fx,boom,A[6]['there']-.04,.35);ding(A[6]['door'],84)
 # 8
-h=A[7]['tags']+.18;add(fx,sweep(260,620,.25)*ad(.25,.01,.12),h-.4,.25);add(fx,sweep(700,1200,.07)*ad(.07,.002,.03),h,.5);add(fx,flt(noise(.3),[1200,7000],'band')*ad(.3,.001,.08),h,.3);bell([74,78,81,86,90,93],h,.27,.06);add(fx,thud,h+.42,.25)
-pa=flt(noise(.35),[2000,8000],'band')*ad(.35,.03,.1);add(fx,pa,A[7]['gets'],.18);add(fx,pa,A[7]['drawing']-.08,.2)
+pa=flt(noise(.35),[2000,8000],'band')*ad(.35,.03,.1);add(fx,pa,A[7]['boy'],.2);add(fx,pa,A[7]['torn'],.2);pop(A[7]['corner']+.14,520,.3);g0=A[7]['b'];add(fx,boom,g0,.8);bell([65,72,77],g0,.28,.03)
 # 9
-scrib(B[8]['s']+.1,.7,.12);g0=A[8]['he']-.08;add(fx,sweep(700,120,.35)*ad(.35,.004,.18),g0,.3);add(fx,fade(rum[:int(1.1*SR)],.05,.2),g0,.7);add(fx,fade(sweep(420,80,1.0),.05,.3),g0,.1)
-m0=A[8]['minus']-.1;add(fx,boom,m0,.55);ding(m0+.02,76);door_(m0+.05);scrib(m0+.5,1.6,.05)
-s1=A[8]['turns']+.02;s2=A[8]['its']+.12
-scrib(s1-.05,.25,.22);scrib(s2-.05,.3,.26);add(fx,boom,s2,.8);sting(s2+.02,.07)
-for q,nn in enumerate((86,83,79,78)): add(fx,pl(mid(nn),.9),s2+.45+q*.26,.14,.3)
+for x,f in((A[8]['ben'],400),(A[8]['bear'],480),(A[8]['boy'],580)): pop(x-.12,f,.34);add(fx,pa,x-.12,.12)
+m0=A[8]['minus']-.1;add(fx,boom,m0,.6);ding(m0+.05,72);door_(A[8]['opens']-.1);pop(m0+.1,300,.2)
+for q,nn in enumerate((84,83,79,76,79,72)): add(fx,pl(mid(nn),.9),A[8]['his']+.1+q*.32,.11,.3)
+def snore(t0): t=tt(.75);add(fx,flt(noise(.75),[180,700],'band')*np.sin(np.pi*t/.75)**2*(1+.5*np.sin(2*np.pi*24*t)),t0,.3)
+snore(A[8]['and']-.05);snore(A[8]['somebody']+.35)
+g0=A[8]['bed']+.1;add(fx,fade(flt(noise(.6),[300,2500],'band'),.15,.25),g0,.16);add(fx,boom,g0+.1,.85);sting(g0+.1,.07)
 def radio(i,x,b):
     seg={}.get(i)
     if not seg: return x
