@@ -1,7 +1,7 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-None. Next idea: an illusion, "same colour or not?", with the proof shown by a moving mask (new format, 12 to 14 s, a yes or no to comment, playable from the first frame). Then a shorter, new science scale video, because post 1 has the most views of the account.
+None. Next idea: "It doubles at every bounce" (`../TRENDS.md` topic 3): one ball, then 2, 4, 8, until the screen is full; question "how many bounces?", 3 answers on screen from the first frame, no voice, 12 to 14 s, dark look. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
 
 ## Choosing rules
 - Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
@@ -15,7 +15,7 @@ None. Next idea: an illusion, "same colour or not?", with the proof shown by a m
 ## Format bank
 Satisfying simulation: ring escape (done); marble race between colours (done); ball that doubles at each bounce; dominoes; sand filling a shape; pendulum waves; a ball that plays a scale as it falls.
 Quiz: odd one out (done); which shape fits; count the cubes; true or false; memory flash; which path leads out; guess the flag from its colours.
-Science and scale: speed of light (done); sizes from atom to galaxy; how deep is the ocean; how long is a million seconds; animal speeds side by side; a year in 20 seconds.
+Science and scale: speed of light (done); sizes from atom to galaxy; how deep is the ocean; how long is a million seconds; animal speeds side by side; a year in 20 seconds; your body in one year (done, `body_recap`).
 Illusions: same colour or not; lines that look bent; motion that is not there. Always show the proof.
 Riddles: one short riddle, a 5 second timer, the answer.
 Choices: would you rather, with two animated sides and no fake percentages.
@@ -27,6 +27,9 @@ Maths magic: a trick that works with any number the viewer picks; a pattern that
 2. 28 December 2026, 21:13 UTC. `ring_escape`, 16.5 s, no voice, 28 bounces, out with 0.37 s left, branch var-ring-escape. Caption: "Did you think it would make it? 😳". Rings made smaller and end text narrower than the first draft. Comment suggested to pin: "10 rings next time. Does it make it? 👀"
 3. 29 December 2026, about 09:15 UTC. `odd_one_out`, 19.6 s, voice 3, branch var-odd-one-out. Caption: "How many did you find? 👀". TikTok gave no post id: confirm it in the next results. Changed from the draft: no intro (level 1 playable from the first frame), 24 s cut to 20 s, everything inside x 60 to 960, things move all the time. Comment suggested to pin: "Level 3 got me 😅 What's your score out of 3?"
 4. 29 December 2026, about 21:19 UTC. `marble_race`, 16.3 s, voice 6, seed 2141, branch var-marble-race. Caption: "Which color did you pick? 👀". Pink, last at the start, wins by 0.06 s; the last metres are in slow motion, the race is not altered. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I picked blue 😭 Which color next time?"
+5. 30 December 2026, about 09:16 UTC. `body_recap`, 16.7 s, voice 3, branch var-body-2026. Caption: "Which number surprised you most? 🫀🌍". `TRENDS.md` topic 1, without the word "Wrapped" (a brand's name). New: bright flat colours, 3 answers to choose from at the start, and a mystery counter from the first frame, explained in the last 5 s (km travelled around the sun since the video started). TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I guessed 3.6 million 😭 What was your guess: 3.6M, 36M or 360M?"
+
+Results read 30 December 2026, about 09:12 UTC (views / average watched / share of length / full watched): post 4 `marble_race` (confirmed online), 12 h old: 236 / 6.3 s / 39% / 10.8%, 16 likes, 1 comment from a viewer ("knew ittt"): best share watched, likes and retention so far (66% left at 1 s, 48% at 3 s). Post 3 `odd_one_out`, 24 h: 89 / 6.6 s / 34% / 3.7%; 72% left at 1 s, 45% at 3 s. Post 1: 5,333 / 4.4 s / 21% / 8.7%; 48% at 1 s, 22% at 3 s. Post 2: 4 views, still not shown. Stories: Night Shift 2 5,215 / 15%; the last four 64 to 91 views / 14 to 22%. A choice to make at once keeps people best.
 
 Results read 29 December 2026, about 21:12 UTC (views / average watched / share of length / full watched): post 1 `real_time_scale`: 5,332 / 4.4 s / 21% / 8.7%, 9 likes, most views of the account. Post 2 `ring_escape`: 3 / 4.5 s / 27% / 7.7%: still almost not shown after 24 h, so this says nothing about the format. Post 3 `odd_one_out` (confirmed online), 12 h old: 88 / 6.7 s / 34% / 3.7%, best share watched. No share or comment on any of the three. For comparison, stories: Night Shift 2 4,404 / 15%, Night Shift 1 2,115 / 7%, Last Stage 4 1,265 / 8%. On every post 27 to 71% leave in the first second and at most 45% are left at 3 s: the first second is the thing to work on.
 
@@ -38,6 +41,8 @@ Baseline, the five 35 s stories of the account, read the same day at about 19:45
 
 ## Sources
 Speed of light: 299,792 km/s exact by definition (BIPM). Earth's equator 40,075 km, 7.48 laps per second. Moon, mean distance 384,400 km, 1.28 s. Sun 499 s, 8 min 19 s, said as eight minutes and twenty seconds. Proxima Centauri 4.24 light-years. Standard reference values (NASA, IAU). Pages read 28 December 2026: NASA Glenn (7.5 laps), Space.com (299,792,458 m/s), Smithsonian How Things Fly (8 min 20 s), Royal Museums Greenwich and Caltech Cool Cosmos (384,400 km, about 1.3 s), NASA Hubble and ESA (Proxima, just over 4 light-years).
+
+Body recap, pages read 30 December 2026, all for an average adult, rounded. Heartbeats 100,000 a day (Cleveland Clinic, Temple Health), 36 million a year. Blood 5.7 litres a minute (Cleveland Clinic), over 2,000 gallons a day (Temple Health), so 2.7 to 3 million litres a year; pool of 50 x 25 x 2 m = 2.5 million litres (Wikipedia). Blinks 13,440 to 16,320 a day (Cleveland Clinic), 14,400 to 19,200 (Healthline), so about 5 million or a little more. Breaths 17,000 a day, more than 6 million a year (American Lung Association), over 20,000 a day (Canadian Lung Association). Earth 29.78 km/s on average (NASA fact sheet, Smithsonian How Things Fly), 940 million km a year (WorldAtlas).
 
 ## Lessons
 From the stories on this account: 35 s videos were watched 5 to 10 s on average. Shorter, with the question at once.
