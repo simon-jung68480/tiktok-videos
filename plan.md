@@ -35,6 +35,7 @@ Fifth reading: the last three story posts (Night Shift 3 and 4, Floor Minus One 
 To test: Floor Minus One 2 opens in the middle of a chase, giant bear behind Ben, with WOULD YOU RUN? on screen; 33.0 s, about 24 shots. Compare with Floor Minus One 1 (68 views / 4.6 s at 12 h).
 
 ## Planning rules
+- Topics: read `TRENDS.md` when choosing a new series or the theme of an episode. A running series keeps its story; trends only colour it.
 - A series is a season of 4 to 6 episodes with a real ending. Each episode must also make sense alone: its first line gives the situation.
 - Alternate two series, A and B, from one post to the next, so that the account never depends on one story. When one ends, the next in the bank takes its place. Pick a different genre from the one still running.
 - After 3 episodes, compare a series' views at a similar age with the account's median. Well below: end it properly in the next episode. Well above: one more season is allowed, with a new place and a new problem. Few views in total means no conclusion yet.

@@ -4,6 +4,7 @@
 None. Next idea: an illusion, "same colour or not?", with the proof shown by a moving mask (new format, 12 to 14 s, a yes or no to comment, playable from the first frame). Then a shorter, new science scale video, because post 1 has the most views of the account.
 
 ## Choosing rules
+- Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
 - First 12 posts: test at least 6 different formats, never the same twice in a row.
 - After that: 60% the two best formats, 25% variations of them, 15% something new.
 - Best = average time watched divided by length first, then shares and comments, then views at a similar age. Under 200 views says little; wait for 3 posts of a format before judging it.
