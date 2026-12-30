@@ -1,7 +1,7 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-None. Next idea: "It doubles at every bounce" (`../TRENDS.md` topic 3): one ball, then 2, 4, 8, until the screen is full; question "how many bounces?", 3 answers on screen from the first frame, no voice, 12 to 14 s, dark look. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
+None. Next idea: "Everybody here is a square, except me" (`../TRENDS.md` topic 2): tiny story, 12 to 15 s, bright flat look; hook in the first frame, and let the viewer choose what the circle should do. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
 
 ## Choosing rules
 - Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
@@ -13,7 +13,7 @@ None. Next idea: "It doubles at every bounce" (`../TRENDS.md` topic 3): one ball
 - Every tenth post, write 3 lessons here and apply them.
 
 ## Format bank
-Satisfying simulation: ring escape (done); marble race between colours (done); ball that doubles at each bounce; dominoes; sand filling a shape; pendulum waves; a ball that plays a scale as it falls.
+Satisfying simulation: ring escape (done); marble race between colours (done); ball that doubles at each bounce (done, `doubling`); dominoes; sand filling a shape; pendulum waves; a ball that plays a scale as it falls.
 Quiz: odd one out (done); which shape fits; count the cubes; true or false; memory flash; which path leads out; guess the flag from its colours.
 Science and scale: speed of light (done); sizes from atom to galaxy; how deep is the ocean; how long is a million seconds; animal speeds side by side; a year in 20 seconds; your body in one year (done, `body_recap`).
 Illusions: same colour or not; lines that look bent; motion that is not there. Always show the proof.
@@ -28,6 +28,9 @@ Maths magic: a trick that works with any number the viewer picks; a pattern that
 3. 29 December 2026, about 09:15 UTC. `odd_one_out`, 19.6 s, voice 3, branch var-odd-one-out. Caption: "How many did you find? 👀". TikTok gave no post id: confirm it in the next results. Changed from the draft: no intro (level 1 playable from the first frame), 24 s cut to 20 s, everything inside x 60 to 960, things move all the time. Comment suggested to pin: "Level 3 got me 😅 What's your score out of 3?"
 4. 29 December 2026, about 21:19 UTC. `marble_race`, 16.3 s, voice 6, seed 2141, branch var-marble-race. Caption: "Which color did you pick? 👀". Pink, last at the start, wins by 0.06 s; the last metres are in slow motion, the race is not altered. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I picked blue 😭 Which color next time?"
 5. 30 December 2026, about 09:16 UTC. `body_recap`, 16.7 s, voice 3, branch var-body-2026. Caption: "Which number surprised you most? 🫀🌍". `TRENDS.md` topic 1, without the word "Wrapped" (a brand's name). New: bright flat colours, 3 answers to choose from at the start, and a mystery counter from the first frame, explained in the last 5 s (km travelled around the sun since the video started). TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I guessed 3.6 million 😭 What was your guess: 3.6M, 36M or 360M?"
+6. 30 December 2026, about 21:25 UTC. `doubling`, 11.8 s, no voice, 9 bounces, 512 balls, branch var-doubling. Caption: "9, 25 or 100: what did you guess? 👀". `TRENDS.md` topic 3. New: shortest video so far, 3 answers on screen from the first frame, "still half empty" one bounce before the end. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I said 25 😭 That would be 33,554,432 balls. What did you guess?"
+
+Results read 30 December 2026, about 21:13 UTC (views / average watched / share of length / full watched): post 5 `body_recap` (confirmed online), 12 h old: 78 / 7.4 s / 44% / 21.7%, 3 likes: best share watched and best full watched so far, but few views; 64% left at 1 s, 46% at 3 s. Post 4 `marble_race`, 24 h: 236 / 6.3 s / 39% / 10.7%, 16 likes, most likes per view. Post 3: 89 / 34% / 3.7%. Post 1: 5,334 / 21% / 8.7%. Post 2: 4 views. Stories of the last 24 h: 20 to 77 views / 10 to 19%. No share on any variety post. The two best both ask for a choice between answers at the start.
 
 Results read 30 December 2026, about 09:12 UTC (views / average watched / share of length / full watched): post 4 `marble_race` (confirmed online), 12 h old: 236 / 6.3 s / 39% / 10.8%, 16 likes, 1 comment from a viewer ("knew ittt"): best share watched, likes and retention so far (66% left at 1 s, 48% at 3 s). Post 3 `odd_one_out`, 24 h: 89 / 6.6 s / 34% / 3.7%; 72% left at 1 s, 45% at 3 s. Post 1: 5,333 / 4.4 s / 21% / 8.7%; 48% at 1 s, 22% at 3 s. Post 2: 4 views, still not shown. Stories: Night Shift 2 5,215 / 15%; the last four 64 to 91 views / 14 to 22%. A choice to make at once keeps people best.
 
@@ -44,6 +47,8 @@ Speed of light: 299,792 km/s exact by definition (BIPM). Earth's equator 40,075 
 
 Body recap, pages read 30 December 2026, all for an average adult, rounded. Heartbeats 100,000 a day (Cleveland Clinic, Temple Health), 36 million a year. Blood 5.7 litres a minute (Cleveland Clinic), over 2,000 gallons a day (Temple Health), so 2.7 to 3 million litres a year; pool of 50 x 25 x 2 m = 2.5 million litres (Wikipedia). Blinks 13,440 to 16,320 a day (Cleveland Clinic), 14,400 to 19,200 (Healthline), so about 5 million or a little more. Breaths 17,000 a day, more than 6 million a year (American Lung Association), over 20,000 a day (Canadian Lung Association). Earth 29.78 km/s on average (NASA fact sheet, Smithsonian How Things Fly), 940 million km a year (WorldAtlas).
 
+Doubling: 2^9 = 512 and 2^25 = 33,554,432, computed exactly. "Half empty" at bounce 8 is 256 of the 512 balls that fill the box.
+
 ## Lessons
 From the stories on this account: 35 s videos were watched 5 to 10 s on average. Shorter, with the question at once.
 Large centred text: `maxw` 820, otherwise it goes past x 960, under the TikTok buttons.
@@ -52,3 +57,4 @@ No title screen: start the game or the action on the first frame, with the quest
 The first reading of a post is too kind: post 1 went from 61% to 40% of its length watched between 1 h and 13 h.
 When a post gets thousands of views its watch time falls (post 1: 61%, 40%, then 21%). Compare share watched only between posts with similar views.
 Marble race: `node search.mjs 2500` (run in the work folder, next to lib.js and video.js) lists close races; every gap in the course must be wider than a marble (76 px) or they get stuck. For commentary aligned with the action, set `gaps` from the start times wanted, and only say what the simulation shows.
+Doubling: `window.fillAt` prints the height of the pile before each hit; tune `RS` (ball size) so that the last doubling reaches the top. The search for the path fails if the wait before the last hit is longer than the box allows at `SPD`.

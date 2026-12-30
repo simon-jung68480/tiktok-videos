@@ -18,7 +18,7 @@ Thousands of views: Speed of light, Night Shift 1 and 2, Last Stage 4. Best shar
 ## Next topics: variety (in order)
 1. "Your body's 2026 Wrapped": heartbeats, breaths, blinks, steps, as animated counters. Checked figures, shown as estimates. Post before 3 January. done 30 December 2026.
 2. "Everybody here is a square, except me": tiny animated story, one circle in a square town, a funny turn, an original line and look.
-3. "It doubles at every bounce": one ball, then 2, 4, 8, until the screen is full. Question: how many bounces?
+3. "It doubles at every bounce": one ball, then 2, 4, 8, until the screen is full. Question: how many bounces? done 30 December 2026.
 4. "Red or blue?": two colours of marbles fall, mix, and a hidden picture appears.
 5. "0% to 100%": one dot loads into a galaxy, a new scale every 10%.
 6. "What survives the press?": an animated press against 4 invented objects, guess first. Shown as an animation, not as a real test.
