@@ -1,25 +1,11 @@
-{
-"lines": [
-"Mia is inside. But Mia is also outside.",
-"The other one copies everything. Left hand. Right hand. Silly dance.",
-"Then Mia stops. But the other one keeps dancing.",
-"Look at her name tag. The letters are backwards.",
-"She is not a monster. She is a reflection. And she is tired.",
-"All her life, she had to copy. She only wants one night off.",
-"Mia opens the door. And the work goes twice as fast.",
-"But then Mia looks in the mirror. And nobody looks back.",
-"Rule four. Never leave a mirror empty. Something else will move in."
-],
-"gaps": [
-0.3,
-0.25,
-0.4,
-0.3,
-0.3,
-0.3,
-0.3,
-0.45,
-1.4
-],
-"voice": 1
-}
+{"lines":[
+"This is Mia's mirror. But that is not Mia.",
+"She waves. It waves. It is trying to copy her, very badly.",
+"Then it breathes on the glass, and it starts to write.",
+"The letters are backwards. Only one person can read that.",
+"Her own reflection reads it. I wrote the rules.",
+"Mia turns on the light. No monster. Just Gus, the first night worker.",
+"One night, his reflection ran away. And the mirror pulled him in.",
+"So he wrote the rules, to keep the next worker safe.",
+"Rule five. Before sunrise, somebody must be in the mirror."],
+"gaps":[0.25,0.25,0.3,0.25,0.4,0.3,0.3,0.35,1.5],"voice":1}
