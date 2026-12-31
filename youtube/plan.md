@@ -1,0 +1,35 @@
+# YouTube Shorts queue (live state)
+
+Channel: Windsor youtube account 305958. The videos are the ones already published on TikTok, stored on the branches of this repository. Nothing is made for YouTube only.
+
+## Rules
+- One Short per run. Never the same video twice: check "Posted" here AND the channel's videos before every upload.
+- Order: first the queue below, then new TikTok videos. Prefer the best on TikTok (views, then share of length watched). Skip a stand-alone video that did badly (under 100 views after 2 days and under 25% of its length watched), unless its count was clearly blocked or late.
+- A series always goes in order, with no missing part. Alternate series and stand-alone videos when possible. Do not start a series on YouTube unless TikTok has had at least 2 parts; follow a started one to its end.
+- Wait at least 24 hours after the TikTok post.
+- Title: under 70 characters, clear and true, with a question or an intrigue; for a series add the series name and "Part N". No "TikTok", no brand, no game name.
+- Description: one or two sentences, then "Original animation made with AI tools, with an AI voice." (without "with an AI voice" when nobody speaks), then 3 hashtags. No "learnontiktok" or other TikTok hashtags.
+- made_for_kids: false, the owner's own declaration (audience: teens and adults). If a video looks clearly made for small children, do not post it and tell the owner.
+- Category 27 for science and maths, 24 for the others. Public, at once.
+- After 10 Shorts, compare with TikTok and note 3 lessons here.
+
+## Queue
+1. night-shift-ep-1 / Night_Shift_Part_1.mp4
+2. night-shift-ep-2 / Night_Shift_Part_2.mp4
+3. var-marble-race / Marble_Race.mp4
+4. night-shift-ep-3 / Night_Shift_Part_3.mp4
+5. last-stage-ep-1 / The_Last_Stage_Part_1.mp4
+6. night-shift-ep-4 / Night_Shift_Part_4.mp4
+7. last-stage-ep-2 / The_Last_Stage_Part_2.mp4
+8. night-shift-ep-5 / Night_Shift_Part_5.mp4
+9. last-stage-ep-3 / The_Last_Stage_Part_3.mp4
+10. var-odd-one-out / Odd_One_Out.mp4
+11. last-stage-ep-4 / The_Last_Stage_Part_4.mp4
+12. var-ring-escape / Ring_Escape.mp4 (barely shown on TikTok, so worth a second chance)
+13. last-stage-ep-5 / The_Last_Stage_Part_5.mp4
+Seasonal, only on 31 December or 1 to 2 January, before the rest: var-month-race / month_race.mp4, var-body-2026 / body_2026_recap.mp4.
+Then: floor-minus-one 1 to 4 and after, everybody-except-me, var-doubling and newer ones, by the rules above.
+Never: test-hosting.
+
+## Posted
+1. 31 December 2026. var-light-second / Light_One_Second.mp4. "How far does light get in one second? ✨ #shorts". Video id I1MOJtRePO4.
