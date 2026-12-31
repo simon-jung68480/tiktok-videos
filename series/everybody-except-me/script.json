@@ -1,0 +1,25 @@
+{
+"lines": [
+"Everybody in this town just jumped. Except me.",
+"I moved here today. And when that bell rings, they all jump. Even the baker. Even the dog.",
+"I ask why. An old man looks at my feet. He says, the big one is next.",
+"The bell rings again. Everybody jumps. And I do not.",
+"Big mistake. The whole street kicks me into the sky.",
+"Past the roofs. Past the clouds. And then I look down.",
+"That hill has eyes. My new town is on a giant turtle.",
+"And the poor turtle has the hiccups.",
+"They catch me. Next time, I jump too. But this morning, everybody has an umbrella. Except me."
+],
+"gaps": [
+0.05,
+0.05,
+0.1,
+0.2,
+0.08,
+0.1,
+0.15,
+0.45,
+1.0
+],
+"voice": 3
+}

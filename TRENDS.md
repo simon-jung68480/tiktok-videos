@@ -24,7 +24,7 @@ Thousands of views: Speed of light, Night Shift 1 and 2, Last Stage 4. Best shar
 6. "What survives the press?": an animated press against 4 invented objects, guess first. Shown as an animation, not as a real test.
 
 ## Next topics: 3D series
-- A new series B after Night Shift season 1: "Everybody Except Me" (comedy). A town where all the residents do the same strange thing, and one newcomer does not know why. New strange thing in each part.
+- A new series B after Night Shift season 1: "Everybody Except Me" (comedy). A town where all the residents do the same strange thing, and one newcomer does not know why. New strange thing in each part. started 31 December 2026 (part 1).
 - Floor Minus One: next floor idea, a floor where time is loading and stops at 99%.
 
 ## Avoid
