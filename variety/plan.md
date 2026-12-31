@@ -1,7 +1,7 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-None. Next idea (evening of 31 December): "Everybody here is a square, except me" (`../TRENDS.md` topic 2): tiny story, 12 to 15 s, bright flat look; hook in the first frame, and let the viewer choose what the circle should do. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
+None. Next idea (morning of 1 January): "Red or blue?" (`../TRENDS.md` topic 4), two streams of marbles, a pick from the first frame, a short voice: a variation of the marble race, the best format so far. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
 
 ## Choosing rules
 - Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
@@ -19,7 +19,7 @@ Science and scale: speed of light (done); sizes from atom to galaxy; how deep is
 Illusions: same colour or not; lines that look bent; motion that is not there. Always show the proof.
 Riddles: one short riddle, a 5 second timer, the answer.
 Choices: would you rather, with two animated sides and no fake percentages.
-Tiny stories with shapes: a small square that wants to be a circle, 20 seconds, no words.
+Tiny stories with shapes: a small square that wants to be a circle, 20 seconds, no words; square town (done, `square_town`).
 Maths magic: a trick that works with any number the viewer picks; a pattern that draws itself.
 
 ## Posted
@@ -31,6 +31,9 @@ Extra, made with the owner in chat, 31 December 2026, about 21:00 UTC: `pause_ga
 5. 30 December 2026, about 09:16 UTC. `body_recap`, 16.7 s, voice 3, branch var-body-2026. Caption: "Which number surprised you most? 🫀🌍". `TRENDS.md` topic 1, without the word "Wrapped" (a brand's name). New: bright flat colours, 3 answers to choose from at the start, and a mystery counter from the first frame, explained in the last 5 s (km travelled around the sun since the video started). TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I guessed 3.6 million 😭 What was your guess: 3.6M, 36M or 360M?"
 6. 30 December 2026, 21:16 UTC. `doubling`, 11.8 s, no voice, 9 bounces, 512 balls, branch var-doubling. Caption: "9, 25 or 100: what did you guess? 👀". `TRENDS.md` topic 3. New: shortest video so far, 3 answers on screen from the first frame, "still half empty" one bounce before the end. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I said 25 😭 That would be 33,554,432 balls. What did you guess?"
 7. 31 December 2026, about 09:30 UTC. `month_race`, 16.0 s, voice 3, seed 807, branch var-month-race. Caption: "Where did your birth month finish? 👀🎆". `TRENDS.md` topic 1. New: 12 marbles labelled with the months, a course through the four seasons, and a final card that gives every month its rank. May, last at 3.3 s, wins by 0.10 s; the last metres are in slow motion, the race is not altered (ranks after the winner come from the same simulation, run to the end). 4 hashtags instead of 5. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "August came last 😭 What place did your month get?"
+8. 31 December 2026, about 21:35 UTC. `square_town`, 16.6 s, voice 9, branch var-square-town. Caption: "Hide, leave or roll: what would you do? 🟠📦". `TRENDS.md` topic 2, first tiny story. New: three answers (hide, leave, roll) on screen from the first frame and ticked as the circle tries them; the opening line comes back turned round at the end ("Everybody here is a circle. Except me."), so it loops. 4 hashtags. TikTok gave no post id: confirm it in the next results. No factual claim, no sources needed. Comment suggested to pin: "I would have picked LEAVE 😅 Hide, leave or roll?"
+
+Results read 31 December 2026, about 21:12 UTC, from Windsor's cache (views / average watched / share of length / full watched): post 7 `month_race` (confirmed online), 12 h old: 74 / 8.0 s / 50% / 13.3%, 3 likes, 5 comments of which 3 from viewers, who give the rank of their month: best share watched and most comments of the variety posts, but few views. Post 6 `doubling`, 24 h: still 0 views shown. Post 5: 78 / 7.3 s / 44% / 21.4%. Post 4 `marble_race`: 237 / 6.4 s / 39% / 11.0%, 16 likes. Post 3: 89 / 34% / 3.7%. Post 1: 5,334 / 21% / 8.7%. Post 2: 4 views. `pause_game`, 15 minutes old: nothing yet. Stories of the last 24 h: 0 to 77 views, 16 to 24% for those with views. Races with something to pick come first (39 and 50%).
 
 Results read 31 December 2026, about 09:12 UTC, from Windsor's cache (views / average watched / share of length / full watched): post 6 `doubling` (confirmed online), 12 h old: 0 views shown, its other figures mean nothing yet. Post 5 `body_recap`, 24 h: 78 / 7.3 s / 44% / 21.4%. Post 4 `marble_race`, 36 h: 236 / 6.4 s / 39% / 11.0%, 16 likes, 1 viewer comment. Post 3: 89 / 34% / 3.7%. Post 1: 5,334 / 21% / 8.7%. Post 2: 4 views. Stories of the last 24 h: 20 to 77 views, 10 to 24%. The two posts without a voice are the two that are not shown: use a voice until more is known. No sources needed for post 7: no factual claim in it.
 
@@ -63,3 +66,4 @@ When a post gets thousands of views its watch time falls (post 1: 61%, 40%, then
 Marble race: `node search.mjs 2500` (run in the work folder, next to lib.js and video.js) lists close races; every gap in the course must be wider than a marble (76 px) or they get stuck. For commentary aligned with the action, set `gaps` from the start times wanted, and only say what the simulation shows.
 Doubling: `window.fillAt` prints the height of the pile before each hit; tune `RS` (ball size) so that the last doubling reaches the top. The search for the path fails if the wait before the last hit is longer than the box allows at `SPD`.
 Month race: with 12 marbles, a funnel opening under 370 px jams (290 of 600 seeds stuck); keep 440 px between the ends of the two funnel bars. `starts` in `script.json` holds the wanted start of each line: run `tts.py`, then `gaps.py`, then `prep.py`. `node search.mjs 2000` takes about 3 to 5 minutes.
+Square town: timings come from words in the voice (`POP`, `LAND`, `BD`), so a new text moves the action with it. An object that falls in must start below y 530, under the buttons. Keep the box clear of the bus nose with `BXE`.
