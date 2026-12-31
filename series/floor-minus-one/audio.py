@@ -19,14 +19,14 @@ mid=lambda n:440*2**((n-69)/12)
 
 A=[b['a'] for b in B]
 nb=round(T/.5357);beat=T/nb   # chase then warm, 112 bpm, 6/8 feel in the deep, marimba on land
-def on(t): return B[4]['s']-.05<=t<A[5]['the']-.1 or A[5]['monster']-.35<=t<B[6]['s'] or t<A[0]['in']
-def soft(t): return (B[1]['s']<=t<B[2]['s']) or (A[6]['light']<=t<A[8]['so']-.05)
+def on(t): return t<B[2]['s'] or A[6]['shoots']-.05<=t<B[7]['s'] or t>=A[8]['three']+.4
+def soft(t): return B[5]['s']<=t<A[6]['shoots']-.05 or B[7]['s']+.2<=t<A[7]['ben']-.1 or A[7]['and']<=t<A[8]['three']+.4
 R1=[53,60,58,60];SC1=[77,81,84,86,89,86,84,81]
 mar=lambda f,d=.35:(np.sin(2*np.pi*f*tt(d))+.35*np.sin(2*np.pi*f*3.93*tt(d))*np.exp(-tt(d)*30))*ad(d,.002,.1)
 for i in range(nb):
     t=i*beat;r=R1[(i//4)%4]
     if on(t):
-        chase=t>17
+        chase=B[6]['s']<t<B[7]['s']
         if chase and i%2: add(mus,kick,t,.5)
         add(mus,kick,t,.55) if i%2==0 else add(mus,clap,t,.2)
         add(mus,hat,t+beat*.5,.15,.3)
@@ -38,14 +38,14 @@ for i in range(nb):
         add(mus,mar(mid(SC1[(i*3)%8]-12)),t+beat*.5,.24,.3);add(mus,mar(mid(SC1[(i*3+4)%8])),t,.16,-.3);add(mus,hat,t+beat*.5,.07,.2)
 def drone(t0,t1,notes,g):
     t=tt(t1-t0);x=sum(np.sin(2*np.pi*mid(n)*t+.6*np.sin(2*np.pi*(1.2+j*.4)*t))for j,n in enumerate(notes))+flt(rng.standard_normal(len(t)),200,'low')*2;add(mus,fade(x,.3,.3),t0,g)
-drone(B[2]['s'],B[3]['s'],[31,43,49],.12);drone(A[3]['a'],B[4]['s'],[29,41,47],.17);drone(A[5]['the'],A[5]['monster'],[33,45,51],.1);drone(A[8]['so']-.05,T,[31,43,50],.13);drone(A[8]['five']-.1,T,[55,62,67],.045)
+drone(B[2]['s'],B[3]['s'],[41,48,55],.09);drone(B[3]['s'],B[4]['s'],[31,43,49],.12);drone(B[4]['s'],B[5]['s'],[33,45,48,52],.1);drone(A[7]['ben']-.1,A[7]['and'],[41,48,52],.09);drone(A[8]['and'],T,[53,60,65,69],.05)
 hb=sweep(70,42,.16)*ad(.16,.004,.06)
 def beatH(t,e,d):
     while t<e: add(fx,hb,t,.8);add(fx,hb,t+.19,.55);t+=d
-beatH(.1,A[0]['in'],.5);beatH(A[3]['a'],B[4]['s']-.1,.45);beatH(A[8]['so'],T-.5,.5)
+beatH(A[3]['this'],B[4]['s']-.1,.45)
 wh=flt(noise(.32),[500,4000],'band')*np.sin(np.pi*tt(.32)/.32)**2
 for b in B[1:]: add(fx,wh,b['s']-.17,.32)
-for x in(A[0]['in'],A[1]['and'],A[2]['there'],A[3]['a'],A[3]['long'],A[4]['the'],A[5]['the'],A[5]['monster']-.3,A[6]['in'],A[6]['just'],A[7]['then'],A[8]['so'],A[8]['pressing'],A[8]['five']): add(fx,wh,x-.2,.2)
+for x in(A[0]['same'],A[1]['today']-.45,A[1]['and'],A[2]['it'],A[3]['this'],A[3]['up'],A[4]['so'],A[5]['three'],A[7]['ben'],A[7]['and'],A[8]['and'],A[8]['three']+.42): add(fx,wh,x-.2,.2)
 boom=sweep(110,28,1.3,.5)*ad(1.3,.003,.45)
 def sting(t0,g):
     for f in(622,659,932,988):x=np.sin(2*np.pi*f*tt(.9)*(1+.004*np.sin(2*np.pi*7*tt(.9))));add(fx,fade(x,.01,.6),t0,g)
@@ -79,41 +79,38 @@ pop=lambda t0,f=500,g=.3:add(fx,sweep(f,f*2.2,.1)*ad(.1,.004,.04),t0,g)
 crash=flt(noise(1),[300,6000],'band')*ad(1,.002,.2)
 rus=lambda t0,g=.2,d=.35:add(fx,fade(flt(noise(d),[400,3200],'band'),.08,.15),t0,g)
 # 1
-add(fx,boom,0,.8);sting(.02,.05)
-for q in(.25,.6,.95): rus(q,.12)
-for q in range(5): pop(A[0]['in']+q*.35,700+90*(q%2),.13)
-rus(A[0]['old'],.2)
+bell([65,69,72],.02,.26,.08);add(fx,kick,.02,.7)
+for q in range(4): pop(.25+q*.45,520+80*(q%3),.12)
+pop(A[0]['person'],420,.25)
 # 2
-steps(B[1]['s'],A[1]['and'],8,.35)
-for q in range(4): rus(A[1]['and']+.1+q*.35,.14+.03*q)
-add(fx,fade(sweep(160,420,1.1),.2,.2),A[1]['blanket'],.09)
-# 3 scream: a funny one
-g0=A[2]['screams']-.08;t_=tt(.75);f_=np.interp(t_,[0,.15,.75],[420,980,700])*(1+.05*np.sin(2*np.pi*13*t_));p_=np.cumsum(f_)/SR
-add(fx,fade(flt(2*(p_%1)-1,[500,3000],'band'),.03,.2),g0,.2);add(fx,boom,g0,.8);add(fx,crash,g0,.2)
-rus(A[2]['there'],.2);pop(A[2]['monster'],300,.3);add(fx,boom,A[2]['monster'],.4)
+for q,(x,n) in enumerate(((B[1]['s']+.05,84),(A[1]['today']-.45,77),(A[1]['and']-.04,65))): pop(x,700-200*q,.3);bell([n,n+4],x,.2)
+add(fx,thud,A[1]['old'],.35)
+# 3
+pa=flt(noise(.35),[2000,8000],'band')*ad(.35,.03,.1);add(fx,pa,B[2]['s']+.05,.22);scrib(A[2]['drew'],.5,.3)
+add(fx,fade(flt(noise(1.8),[200,900],'band'),.5,.6),A[2]['it'],.13);add(fx,boom,A[2]['empty'],.5)
 # 4
-add(fx,wh,A[3]['turns'],.3);g0=A[3]['a'];add(fx,boom,g0,1);add(fx,fade(rum,.05,.4),g0,.6);sting(g0,.07)
-g0=A[3]['long'];add(fx,growl(1.0,70,48),g0,.3)
-sn=flt(noise(.12),[2500,9000],'band')*ad(.12,.002,.03)
-for q in range(3): add(fx,sn,A[3]['claws']+q*.13,.22,(-.3,0,.3)[q])
-# 5
-add(fx,fade(sweep(260,620,.45),.04,.12),A[4]['one']-.12,.16);pop(A[4]['hand'],600,.3)
-g0=A[4]['shadow']+.5;add(fx,fade(sweep(80,170,.65),.05,.15),g0,.5);add(fx,boom,g0+.6,.7)
+steps(B[3]['s'],A[3]['this'],8,.3);add(fx,boom,A[3]['this']-.05,.8);sting(A[3]['no'],.06);pop(A[3]['button'],300,.3);add(fx,thud,A[3]['up']-.1,.7)
+# 5 three wrong tries, then the paper hill
+for q,x in enumerate((B[4]['s'],A[4]['how']-.02,A[4]['draw']+.02)):
+    add(fx,pa,x,.22);g0=x+.16
+    for f in (233,220): add(fx,fade(pl(f*(1-.06*q),.22),.005,.05),g0,.22);g0+=.09
+rus(A[4]['so']-.05,.2,.5);add(fx,fade(sweep(440,208,.8),.05,.3),A[4]['stuck'],.13)
 # 6
-pop(B[5]['s']+.05,300,.3);g0=A[5]['the']-.06
-for q in range(3): add(fx,clk(),A[5]['crayons']+q*.1,.4)
-bell([72,76,79],A[5]['crayons'],.26);bell([77,81,84,89],A[5]['ben']-.05,.28);add(fx,kick,A[5]['ben'],.7)
-# 7 light
-g0=A[6]['light']-.02;add(fx,clk(),g0-.12,.9);add(fx,clk(),g0,1.1);bell([65,72,77,81,84],g0,.24,.04)
-rus(A[6]['bed']-.1,.35,.5);pop(A[6]['bed']+.3,380,.35);bell([84,88,91],A[6]['ben'],.2);pop(A[6]['five'],520,.22);bell([77,81,84,89],A[6]['old']-.2,.2)
+bell([72,76,79,84],A[5]['crayon']-.05,.24);pop(A[5]['gives'],480,.2)
+e=A[5]['arrow']+.3;scrib(A[5]['hands']-.15,e-A[5]['hands']+.15,.45);add(fx,clk(),e,1);bell([77,81,84,89,93],e,.28,.05);ding(e+.05,84)
+# 7
+g0=A[6]['shoots']-.05;t_=tt(1.0);add(fx,fade(rum,.03,.4),B[6]['s'],.45);add(fx,boom,g0,1);add(fx,crash,g0,.25);add(fx,fade(sweep(140,900,1.0),.05,.25),g0,.16)
+for q in range(8): rus(g0+q*.07,.09,.2)
+for q,k in enumerate(('bed','paper','bear','fish')): add(fx,wh,A[6][k]-.34,.35,(-.3,.3)[q%2]);ding(A[6][k]+.02,77+(0,2,4,7)[q])
+scrib(A[6]['paper'],.35,.25);add(fx,growl(.5,90,130),A[6]['bear']+.1,.22);bubbles(A[6]['fish']-.05,B[7]['s'],14,.2)
 # 8
-pa=flt(noise(.35),[2000,8000],'band')*ad(.35,.03,.1);add(fx,pa,B[7]['s']+.05,.22);bell([81,84],A[7]['lift'],.18)
-scrib(A[7]['got']-.1,A[7]['door']+.2-A[7]['got'],.42);add(fx,boom,A[7]['door']+.08,.6)
+ding(B[7]['s']+.12,81);door_(B[7]['s']+.2);door_(B[7]['s']+.45);add(fx,thud,B[7]['s']+.05,.6)
+add(fx,fade(sweep(392,330,.6),.05,.3),A[7]['alone'],.1)
+add(fx,boom,A[7]['and']-.02,.8);bubbles(A[7]['and']+.2,B[8]['s'],10,.16);bell([65,72,77],A[7]['big'],.24)
 # 9
-add(fx,pa,B[8]['s']+.05,.2)
-for q,x in enumerate((A[8]['only'],A[8]['three'],A[8]['floors'])): scrib(x-.08,.16,.4);pop(x-.04,420+110*q,.3)
-add(fx,boom,A[8]['so']-.05,.5);g0=A[8]['pressing']-.12+.22;add(fx,clk(),g0,1.2);add(fx,thud,g0,.8);ding(g0+.12,67)
-g0=A[8]['five']-.05;door_(g0);door_(g0+.4);add(fx,boom,g0+.35,1);add(fx,fade(rum,.2,.4),g0,.5);sting(g0+.4,.06)
+add(fx,pa,B[8]['s']+.05,.2);bell([77,81,84],A[8]['finished'],.18)
+for q,x in enumerate((A[8]['signed'],A[8]['all']-.1,A[8]['three']-.05)): scrib(x-.12,.4,.42);pop(x+.2,420+120*q,.26)
+bell([65,69,72,77,81,84,89],A[8]['three']+.42,.26,.06);add(fx,crash,A[8]['three']+.42,.1);bell([77,84,89],T-.75,.18,.09)
 def radio(i,x,b):
     seg={}.get(i)
     if not seg: return x
@@ -121,6 +118,7 @@ def radio(i,x,b):
     y[k:]=z;return y
 for i,b in enumerate(B):
     x,sr=sf.read(f'n{i}.wav');x=resample_poly(x,2,1);j=int(b['v']*SR);x=radio(i,x,b);x=x[:N-j];vo[j:j+len(x)]+=x
+mus*=np.minimum(1,(T-np.arange(N)/SR)/.35).clip(0,1)[:,None]
 vo=flt(vo,80,'high');vo/=abs(vo).max();vo=np.tanh(vo*1.7)*.8
 env=np.convolve(abs(vo),np.ones(4800)/4800,'same');duck=1-.55*np.clip(env/.12,0,1)
 m=vo[:,None]+(mus*.62+fx*.62)*duck[:,None]
@@ -128,4 +126,4 @@ out=np.tanh(m*.9)*.95
 up=resample_poly(out,4,1,axis=0);pk=np.abs(up).max(1).reshape(-1,4).max(1)
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 g=np.minimum(1,.5/np.maximum(maximum_filter1d(pk,481),1e-6));g=uniform_filter1d(g,241)
-sf.write('mix.wav',flt(out.T,16000,'low').T*g[:,None]*.82,SR)
+sf.write('mix.wav',flt(out.T,16000,'low').T*g[:,None]*.91,SR)
