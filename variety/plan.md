@@ -1,7 +1,7 @@
 # Variety plan (live state)
 
 ## Ready, not posted yet: make these first, as they are in formats/
-None. Next idea: "Everybody here is a square, except me" (`../TRENDS.md` topic 2): tiny story, 12 to 15 s, bright flat look; hook in the first frame, and let the viewer choose what the circle should do. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
+None. Next idea (evening of 31 December): "Everybody here is a square, except me" (`../TRENDS.md` topic 2): tiny story, 12 to 15 s, bright flat look; hook in the first frame, and let the viewer choose what the circle should do. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
 
 ## Choosing rules
 - Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
@@ -13,7 +13,7 @@ None. Next idea: "Everybody here is a square, except me" (`../TRENDS.md` topic 2
 - Every tenth post, write 3 lessons here and apply them.
 
 ## Format bank
-Satisfying simulation: ring escape (done); marble race between colours (done); ball that doubles at each bounce (done, `doubling`); dominoes; sand filling a shape; pendulum waves; a ball that plays a scale as it falls.
+Satisfying simulation: ring escape (done); marble race between colours (done); race of the 12 months with a rank for each (done, `month_race`; same engine can take 12 zodiac signs, letters or numbers); ball that doubles at each bounce (done, `doubling`); dominoes; sand filling a shape; pendulum waves; a ball that plays a scale as it falls.
 Quiz: odd one out (done); which shape fits; count the cubes; true or false; memory flash; which path leads out; guess the flag from its colours.
 Science and scale: speed of light (done); sizes from atom to galaxy; how deep is the ocean; how long is a million seconds; animal speeds side by side; a year in 20 seconds; your body in one year (done, `body_recap`).
 Illusions: same colour or not; lines that look bent; motion that is not there. Always show the proof.
@@ -29,6 +29,9 @@ Maths magic: a trick that works with any number the viewer picks; a pattern that
 4. 29 December 2026, about 21:19 UTC. `marble_race`, 16.3 s, voice 6, seed 2141, branch var-marble-race. Caption: "Which color did you pick? 👀". Pink, last at the start, wins by 0.06 s; the last metres are in slow motion, the race is not altered. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I picked blue 😭 Which color next time?"
 5. 30 December 2026, about 09:16 UTC. `body_recap`, 16.7 s, voice 3, branch var-body-2026. Caption: "Which number surprised you most? 🫀🌍". `TRENDS.md` topic 1, without the word "Wrapped" (a brand's name). New: bright flat colours, 3 answers to choose from at the start, and a mystery counter from the first frame, explained in the last 5 s (km travelled around the sun since the video started). TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I guessed 3.6 million 😭 What was your guess: 3.6M, 36M or 360M?"
 6. 30 December 2026, 21:16 UTC. `doubling`, 11.8 s, no voice, 9 bounces, 512 balls, branch var-doubling. Caption: "9, 25 or 100: what did you guess? 👀". `TRENDS.md` topic 3. New: shortest video so far, 3 answers on screen from the first frame, "still half empty" one bounce before the end. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "I said 25 😭 That would be 33,554,432 balls. What did you guess?"
+7. 31 December 2026, about 09:30 UTC. `month_race`, 16.0 s, voice 3, seed 807, branch var-month-race. Caption: "Where did your birth month finish? 👀🎆". `TRENDS.md` topic 1. New: 12 marbles labelled with the months, a course through the four seasons, and a final card that gives every month its rank. May, last at 3.3 s, wins by 0.10 s; the last metres are in slow motion, the race is not altered (ranks after the winner come from the same simulation, run to the end). 4 hashtags instead of 5. TikTok gave no post id: confirm it in the next results. Comment suggested to pin: "August came last 😭 What place did your month get?"
+
+Results read 31 December 2026, about 09:12 UTC, from Windsor's cache (views / average watched / share of length / full watched): post 6 `doubling` (confirmed online), 12 h old: 0 views shown, its other figures mean nothing yet. Post 5 `body_recap`, 24 h: 78 / 7.3 s / 44% / 21.4%. Post 4 `marble_race`, 36 h: 236 / 6.4 s / 39% / 11.0%, 16 likes, 1 viewer comment. Post 3: 89 / 34% / 3.7%. Post 1: 5,334 / 21% / 8.7%. Post 2: 4 views. Stories of the last 24 h: 20 to 77 views, 10 to 24%. The two posts without a voice are the two that are not shown: use a voice until more is known. No sources needed for post 7: no factual claim in it.
 
 Results read 30 December 2026, about 21:13 UTC (views / average watched / share of length / full watched): post 5 `body_recap` (confirmed online), 12 h old: 78 / 7.4 s / 44% / 21.7%, 3 likes: best share watched and best full watched so far, but few views; 64% left at 1 s, 46% at 3 s. Post 4 `marble_race`, 24 h: 236 / 6.3 s / 39% / 10.7%, 16 likes, most likes per view. Post 3: 89 / 34% / 3.7%. Post 1: 5,334 / 21% / 8.7%. Post 2: 4 views. Stories of the last 24 h: 20 to 77 views / 10 to 19%. No share on any variety post. The two best both ask for a choice between answers at the start.
 
@@ -58,3 +61,4 @@ The first reading of a post is too kind: post 1 went from 61% to 40% of its leng
 When a post gets thousands of views its watch time falls (post 1: 61%, 40%, then 21%). Compare share watched only between posts with similar views.
 Marble race: `node search.mjs 2500` (run in the work folder, next to lib.js and video.js) lists close races; every gap in the course must be wider than a marble (76 px) or they get stuck. For commentary aligned with the action, set `gaps` from the start times wanted, and only say what the simulation shows.
 Doubling: `window.fillAt` prints the height of the pile before each hit; tune `RS` (ball size) so that the last doubling reaches the top. The search for the path fails if the wait before the last hit is longer than the box allows at `SPD`.
+Month race: with 12 marbles, a funnel opening under 370 px jams (290 of 600 seeds stuck); keep 440 px between the ends of the two funnel bars. `starts` in `script.json` holds the wanted start of each line: run `tts.py`, then `gaps.py`, then `prep.py`. `node search.mjs 2000` takes about 3 to 5 minutes.

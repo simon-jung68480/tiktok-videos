@@ -24,7 +24,7 @@ Read 31 December 2026 from Windsor's cache: 20 posts over the last 28 days, all 
 
 ## Next topics: variety (in order)
 Tip for all: a few spoken words at the start rather than silence, to test against the two silent posts.
-1. "Pick your month: which one wins 2027?": 12 coloured marbles, one per month, race to the finish. First frame: the marbles already rolling, the question above. A game, not a real prediction. Post by 2 January, drop after 5 January.
+1. (done 31 December 2026, `month_race`) "Pick your month: which one wins 2027?": 12 coloured marbles, one per month, race to the finish. First frame: the marbles already rolling, the question above. A game, not a real prediction. Post by 2 January, drop after 5 January.
 2. "Everybody here is a square, except me": tiny animated story, one circle in a square town, a funny turn, an original line and look. First frame: the circle stuck in a square door. Keep it far from the 3D series (no bell, no jumping).
 3. "Tap only on yellow": a finger game on an original beat; shapes land on a line, faster and faster, one trap at the end. First frame: the first shape is already falling. Trend confirmed by one source only.
 4. "Red or blue?": two colours of marbles fall, mix, and a hidden picture appears. First frame: both streams falling, pick the one that will fill more.
