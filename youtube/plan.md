@@ -5,6 +5,7 @@ Channel: Windsor youtube account 305958. The videos are the ones already publish
 ## Rules
 - One Short per run. Never the same video twice: check "Posted" here AND the channel's videos before every upload.
 - Order: first the queue below, then new TikTok videos. Prefer the best on TikTok (views, then share of length watched). Skip a stand-alone video that did badly (under 100 views after 2 days and under 25% of its length watched), unless its count was clearly blocked or late.
+- Fast lane: at every run, first compare all TikTok videos that are at least 24 hours old and not on YouTube. A video is a winner if it has at least twice the median views of the account's last 20 videos, or one of the 3 best shares of length watched among those with 100 views or more. The best winner goes before the queue. If it is a series part, first post the missing earlier parts, in order. A video that becomes a winner later counts too.
 - A series always goes in order, with no missing part. Alternate series and stand-alone videos when possible. Do not start a series on YouTube unless TikTok has had at least 2 parts; follow a started one to its end.
 - Wait at least 24 hours after the TikTok post.
 - Title: under 70 characters, clear and true, with a question or an intrigue; for a series add the series name and "Part N". No "TikTok", no brand, no game name.
