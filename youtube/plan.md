@@ -28,6 +28,7 @@ Channel: Windsor youtube account 305958. The videos are the ones already publish
 11. last-stage-ep-4 / The_Last_Stage_Part_4.mp4
 12. var-ring-escape / Ring_Escape.mp4 (barely shown on TikTok, so worth a second chance)
 13. last-stage-ep-5 / The_Last_Stage_Part_5.mp4
+Seasonal, first choice until 2 January 2027 (no 24 hour wait): new-year-2027 / The_Six_Is_Stuck_2027.mp4, then var-pause-2027 / Pause_Your_2027_Word.mp4.
 Seasonal, only on 31 December or 1 to 2 January, before the rest: var-month-race / month_race.mp4, var-body-2026 / body_2026_recap.mp4.
 Then: floor-minus-one 1 to 4 and after, everybody-except-me, var-doubling and newer ones, by the rules above.
 Never: test-hosting.

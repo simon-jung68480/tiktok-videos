@@ -23,6 +23,7 @@ Tiny stories with shapes: a small square that wants to be a circle, 20 seconds, 
 Maths magic: a trick that works with any number the viewer picks; a pattern that draws itself.
 
 ## Posted
+Extra, made with the owner in chat, 31 December 2026, about 21:00 UTC: `pause_game` (13.2 s, no voice, branch var-pause-2027), caption "Pause it! Which word did you get for 2027? 👀🎆". Do not make another pause game or New Year countdown now; judge this format from its results.
 1. 28 December 2026, 19:48 UTC. `real_time_scale`, 21.1 s, voice 9, branch var-light-second. Caption: "How far does light get in one second? ✨". Question added on screen from the first frame. Comment suggested to pin: "If you could travel at light speed, where would you go first? 🚀"
 2. 28 December 2026, 21:13 UTC. `ring_escape`, 16.5 s, no voice, 28 bounces, out with 0.37 s left, branch var-ring-escape. Caption: "Did you think it would make it? 😳". Rings made smaller and end text narrower than the first draft. Comment suggested to pin: "10 rings next time. Does it make it? 👀"
 3. 29 December 2026, about 09:15 UTC. `odd_one_out`, 19.6 s, voice 3, branch var-odd-one-out. Caption: "How many did you find? 👀". TikTok gave no post id: confirm it in the next results. Changed from the draft: no intro (level 1 playable from the first frame), 24 s cut to 20 s, everything inside x 60 to 960, things move all the time. Comment suggested to pin: "Level 3 got me 😅 What's your score out of 3?"
