@@ -39,4 +39,5 @@ function draw(t){const u=D.time(t);D.bg(u);
 Visible handcraft, textures and collage: svgator.com, kittl.com (collage share of searches up 108% in a year), graphicdesignjunction.com, inspireca.design. Risograph, grain and craft paper: artificialstudio.ai, quoting Canva ("craft paper" up 196%, "pixel art" up 20%). Clay type, riso, pixels, moving type: paletoo.com. Cut paper animation on TikTok: TikTok discover pages "paper trend edit", "paper cutout stop motion" (one video at 108,400 likes). These are design articles and search figures, not proof of more views: our own results decide.
 
 ## Log (newest first)
+1 January 2027, post 9 `candy_cat`: `clay`, palette 1 (mint wall, yellow cloth, purple ramps, red and blue candies, cream cat). Framing: fixed front view of a table, then close on the jar, then on the cat. Question on top in two colours, captions in the same place. Rhythm: marimba and pizzicato, slow motion on the last candy. Voice 6.
 Before this guide: 9 posts in the classic look.
