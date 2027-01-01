@@ -34,7 +34,7 @@ Tip for all: about 16 s, a short voice from the start, a choice on screen from t
 6. "What survives the press?": an animated press against 4 invented objects, guess first. First frame: the press touching the first object. Shown as an animation, not as a real test.
 
 ## Next topics: 3D series
-- Pick a Door, part 1 (next post of series A): three doors, the viewer chooses before the timer ends. First frame: the doors already closing, 1, 2 or 3 on screen. Show in the same episode what at least one door hides, so that it can be understood alone.
+- (done, 1 January 2027) Pick a Door, part 1 (next post of series A): three doors, the viewer chooses before the timer ends. First frame: the doors already closing, 1, 2 or 3 on screen. Show in the same episode what at least one door hides, so that it can be understood alone.
 - Everybody Except Me, part 4: at 99 out of 100 the whole town freezes, like a loading bar, and Nora does not know that it is waiting for her. First frame: 99 people frozen in the middle of a move, she alone moves.
 
 ## Avoid
