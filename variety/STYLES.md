@@ -20,7 +20,7 @@ Why: until 1 January 2027 every variety video had the same look (heavy white and
 3. One style per video, from the first frame to the last, captions included. Do not mix fonts.
 4. Keep the strong points: a choice or question readable in the first half second, something already moving, about 16 s, a short voice.
 5. Contrast first: text on its box, `D.on(colour)` for anything drawn on a shape. Look at check.jpg at small size: if a word is not readable, change it.
-6. Draw more than circles with faces: objects, places, hands, tools, animals made from `PT` shapes or your own lists of points. Give the scene a setting.
+6. Draw more than circles with faces: objects, places, hands, tools, animals made from `SH` shapes or your own lists of points. Give the scene a setting.
 7. Once 6 styled posts are out, compare share of length watched by style, with similar views, and keep the best four. Every month, add one new look to styles.js (ideas: linocut, blueprint, stitched fabric, stained glass, thermal print, chalk pastel) and retire the weakest.
 8. These are materials and print techniques, not anyone's own style: never imitate a named artist, studio, film, game or brand.
 
@@ -29,7 +29,7 @@ Why: until 1 January 2027 every variety video had the same look (heavy white and
 const D=STYLE('paper',1);
 function draw(t){const u=D.time(t);D.bg(u);
  D.text('Who wins',525,255,120,'title');D.text('the race?',525,400,120,'hi');
- D.fill(PT.circle(x,y,80),D.c[0],{seed:1}); D.fill(PT.rect(x,y,w,h,20),D.c[1],{seed:2}); D.fill(PT.star(x,y,60),D.c[2],{seed:3});
+ D.fill(SH.circle(x,y,80),D.c[0],{seed:1}); D.fill(SH.rect(x,y,w,h,20),D.c[1],{seed:2}); D.fill(SH.star(x,y,60),D.c[2],{seed:3});
  D.dot(x,y,9,D.on(D.c[0])); D.stroke([[x1,y1],[x2,y2]],10);
  D.choices(['ROPE','HAT','LET GO'],1330,-1); D.caps(t); D.post(u);}
 ```
