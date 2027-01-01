@@ -2,7 +2,7 @@
 # build.sh check T1 T2 ... -> check.jpg + info.json | build.sh final OUT.mp4 -> renders, adds mix.wav, writes sheet.jpg
 set -e; M=$1; shift
 [ -f tl.json ] || echo '{}' > tl.json
-cat lib.js video.js lib_end.js > main.js; npx esbuild main.js --bundle --outfile=b.js --log-level=warning
+cat lib.js styles.js video.js lib_end.js > main.js; npx esbuild main.js --bundle --outfile=b.js --log-level=warning
 if [ $M = check ]; then python3 render.py check "$@"; montage s/*.jpg -tile 7x -geometry 280x498+3+3 check.jpg; exit; fi
 rm -f h0.mp4 h1.mp4; python3 render.py half 0 & P=$!; python3 render.py half 1; wait $P
 printf "file h0.mp4\nfile h1.mp4\n" > l.txt; ffmpeg -y -loglevel error -f concat -i l.txt -c copy v.mp4

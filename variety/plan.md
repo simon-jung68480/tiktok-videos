@@ -4,6 +4,7 @@
 None. Next idea (morning of 1 January): "Red or blue?" (`../TRENDS.md` topic 4), two streams of marbles, a pick from the first frame, a short voice: a variation of the marble race, the best format so far. After that: the illusion "same colour or not?" with the proof shown by a moving mask.
 
 ## Choosing rules
+- Look: asked by the owner on 1 January 2027, the style must vary from post to post. `STYLES.md` decides; the next post uses `paper`, `clay` or `pixel`, and the old formats are redrawn in a new look before being used again.
 - Topics: read `../TRENDS.md` first. Take the freshest topic that fits, in at least 2 posts out of 3; formats and quality rules below still apply. Mark the topic done there.
 - First 12 posts: test at least 6 different formats, never the same twice in a row.
 - After that: 60% the two best formats, 25% variations of them, 15% something new.

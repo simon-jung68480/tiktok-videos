@@ -3,10 +3,10 @@
 Short vertical videos (1080x1920, 30 fps, 12 to 25 s) in many formats, made with code only. English on screen and in the voice; talk to the user in French. `plan.md` in this folder is the live state. The blocky 3D stories are another project: leave `../plan.md` and `../series` alone.
 
 ## Steps
-1. Read `plan.md`, then the TikTok results of the last 28 days (Windsor, tiktok_organic) for the posts listed there. Choose the format with the rules in `plan.md`.
+1. Read `plan.md`, then the TikTok results of the last 28 days (Windsor, tiktok_organic) for the posts listed there. Choose the format with the rules in `plan.md`, then the look with `STYLES.md`.
 2. `bash engine/setup.sh /home/claude/ep`, copy the closest folder of `formats/` into `/home/claude/ep`, work there.
 3. With a voice: write `script.json` (`lines`, `gaps`, `voice`: 3 American woman, 6 American man, 9 British man), run `python3 tts.py`, read what was heard, run `python3 prep.py`. `B[i].s` is the start of line i, `B[i].a.word` the time of a word (first time it is said in that line). Numbers shown as digits: `"numbers":{"three":{"hundred":"300"}}`. Without a voice, skip this.
-4. Write `video.js`: `draw(t)`, `DUR`, and `EV` for the sounds. Helpers are in `engine/lib.js`. Picture depends only on t; use `RNG(seed)`, never Math.random. Simulations are computed once, before drawing.
+4. Write `video.js`: `draw(t)`, `DUR`, and `EV` for the sounds. Helpers are in `engine/lib.js`, the six looks in `engine/styles.js`. Picture depends only on t; use `RNG(seed)`, never Math.random. Simulations are computed once, before drawing.
 5. `./build.sh check t1 t2 ...`, Read check.jpg, fix. Keep everything important between y 180 and 1450 and x 60 to 960.
 6. Write `audio.py` with `audio_lib.py`, run it after a check (it reads info.json). One sound per visible event.
 7. `./build.sh final NAME.mp4`, Read sheet.jpg. Needed: right size and length, no black shot, loudness from -18 to -13 LUFS, peak under -1 dBTP.
@@ -17,7 +17,7 @@ Short vertical videos (1080x1920, 30 fps, 12 to 25 s) in many formats, made with
 - One idea, one open question, the answer in the last 2 seconds. End fast, or loop.
 - A visible countdown or progress. A true near miss is good; choose the seed for it, do not fake the picture.
 - The viewer can answer in the comments: a guess, a score, a choice.
-- Never the same look, question and palette twice in a row.
+- A look that changes: follow `STYLES.md` for every video, and fill in its log after posting.
 
 ## Never
 - Invented figures or claims ("only 1% can see it"), false facts, health, money or legal advice, politics, news, real people, tragedies, dangerous challenges, anything sexual or violent.
