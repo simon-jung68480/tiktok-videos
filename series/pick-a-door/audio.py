@@ -19,12 +19,13 @@ mid=lambda n:440*2**((n-69)/12)
 
 A=[b['a'] for b in B]
 nb=round(T/.4762);beat=T/nb   # about 126 bpm, quiz show
-TEN=A[0]['ten'];W3=A[2]['what'];EYE=A[3]['but']+.05;LEG=A[3]['has']-.05;RUN=A[3]['legs'];J0=A[4]['jumps']-.15;J1=A[4]['they']-.06
-C1=A[5]['there']-.1;C2=A[5]['three']-.72;VOTE=A[7]['picking']-.1;PL=A[7]['player'];OPEN=A[8]['door'];FLY=A[8]['takes']-.1;INS=A[8]['inside']-.05;LV=A[8]['levers']-.3;TN=A[8]['ten']
+PK=A[0]['pick']-.06;Q1=A[1]['one']-.1;N1=A[1]['nothing']-.06;HE=A[1]['he']-.06;Q2=A[1]['two']-.15;N2=A[1]['two']+.3
+SN=B[2]['s'];UP=A[3]['upside']-.12;LD=A[4]['lands']-.05;WN=A[4]['little']-.06;G0=A[5]['giant']-.06;DS=A[5]['downstairs']-.06;TW=B[6]['s'];TC=A[6]['and']-.05;TT=A[6]['this']-.05
+BK=A[7]['own']-.1;SO=A[7]['so']-.05;NU=A[7]['number']-.05;Q3=A[7]['three']-.05;OP=A[8]['floor']-.1;AN=A[8]['and']-.05;BT=A[8]['bottom']+.25;TD=A[8]['tiny'];TK=A[8]['for']-.1;WH=A[8]['who']-.08
 R1=[45,45,41,43];SC1=[69,72,76,81,79,76,72,74]
 mar=lambda f,d=.35:(np.sin(2*np.pi*f*tt(d))+.35*np.sin(2*np.pi*f*3.93*tt(d))*np.exp(-tt(d)*30))*ad(d,.002,.1)
-def full(t): return t<B[1]['s']-.1 or B[2]['s']<=t<W3-.1 or RUN<=t<J1 or VOTE<=t<FLY+.3
-def soft(t): return B[1]['s']-.1<=t<B[2]['s'] or W3-.1<=t<EYE or C1<=t<VOTE or TN<=t
+def full(t): return t<Q1 or B[5]['s']<=t<TW-.05 or SO<=t<Q3 or OP<=t<BT-.1
+def soft(t): return HE<=t<Q2 or SN<=t<UP-.5 or LD+.3<=t<B[5]['s'] or TC<=t<SO or BT+.3<=t
 for i in range(nb):
     t=i*beat;r=R1[(i//4)%4]
     if full(t):
@@ -89,14 +90,14 @@ def wind(t0,t1,g):
 def ah(t0,d,f0,f1,g):
     t=tt(d);p=np.cumsum(f0*(f1/f0)**(t/d)*(1+.02*np.sin(2*np.pi*9*t)))/SR;x=2*(p%1)-1;x=flt(x,[600,1300],'band')+.5*flt(x,[200,600],'band')+.35*flt(noise(d),[1500,5000],'band');add(fx,fade(x[:len(t)],.06,.06),t0,g)
 for b in B[1:]: add(fx,wh,b['s']-.17,.3)
-for x in(TEN,A[0]['pick'],A[1]['two']-.3,A[1]['three']-.3,W3,EYE,LEG,J1,A[4]['back']-.3,C1,C2,PL,A[8]['jack'],INS,LV,A[8]['seconds']+.35): add(fx,wh,x-.2,.2)
-drone(J1,C1,[38,44,50],.11);drone(INS,TN,[36,43,48],.1);drone(EYE,LEG,[43,49,55],.1)
+for x in(A[0]['only'],PK,N1,HE,N2,A[2]['and'],A[2]['touching'],A[4]['and'],WN,G0,DS,A[5]['disco']+.2,TC,TT,SO,SO+.35,SO+.7,NU,AN,BT,TK,WH): add(fx,wh,x-.2,.2)
+drone(UP-.5,LD,[38,44,50],.11);drone(TW,TC,[41,48,53],.08)
 def tick(t0,g,hi): add(fx,pl(mid(96 if hi else 91),.07),t0,g)
 # one tick for each second of the clock, double near the end
-ZERO=INS
+ZERO=Q3+.15
 for k in range(10):
     t0=k*ZERO/10;tick(t0,.24,1);tick(t0+.16,.13,0)
-for k in range(4): tick(TN+k/.9,.24,1);tick(TN+k/.9+.16,.13,0)
+for k in range(4): tick(WH+k/.9,.24,1);tick(WH+k/.9+.16,.13,0)
 steps=None
 def steps(t0,t1,w,g):
     k=int(np.ceil(t0*w/np.pi))
@@ -104,35 +105,40 @@ def steps(t0,t1,w,g):
 def sizz(t0,d,g): add(fx,fade(flt(noise(d),[3000,9000],'band')*(.6+.4*np.sin(2*np.pi*13*tt(d)))+flt(noise(d),180,'low')*2,.1,.2),t0,g)
 def la(t0,n,d,g):   # a door that sings
     t=tt(d);p=np.cumsum(mid(n)*(1+.012*np.sin(2*np.pi*5.5*t)))/SR;x=2*(p%1)-1;x=flt(x,[500,1100],'band')+.5*flt(x,[1800,2800],'band');add(fx,fade(x,.03,.08),t0,g)
+def lever(t0,g=.9): add(fx,sweep(260,120,.2)*ad(.2,.02,.1),t0,.25*g);add(fx,clk(),t0+.03,g);add(fx,thud,t0+.17,.8*g);add(fx,clk(),t0+.19,g)
+def cricket(t0):
+    for k in range(3): add(fx,np.sin(2*np.pi*4300*tt(.035))*np.sin(np.pi*tt(.035)/.035),t0+k*.06,.1,.4)
+def popc(t0,t1,n,g):
+    for q in range(n): add(fx,sweep(500+rng.random()*500,1500,.035)*ad(.035,.002,.012)+.5*flt(noise(.035),[1200,6000],'band')*ad(.035,.001,.008),t0+(t1-t0)*rng.random(),g*(.4+rng.random()*.6),rng.random()-.5)
+def jingle(t0,t1,g):
+    t=t0
+    while t<t1: add(fx,np.sin(2*np.pi*mid([88,91,95,100,103][rng.integers(5)])*tt(.5))*ad(.5,.004,.14),t,g,rng.random()-.5);t+=.11+.1*rng.random()
 # 1
-add(fx,boom,.02,.7);steps(.02,TEN*.8,15,.2);pop(TEN,420,.16);[(boing(A[0]['pick']+i*.17,150+i*50,.24,.25),land(A[0]['pick']+.4+i*.17,.3)) for i in range(3)]
+add(fx,boom,.02,.7);steps(.02,A[0]['only']-.05,17,.2);[bell([72+i*4],.15+i*.16,.18) for i in range(3)];pop(PK,420,.2);boing(PK,160,.22,.25)
 # 2
-sizz(B[1]['s'],A[1]['two']-.3-B[1]['s'],.2);[la(A[1]['two']-.25+k*.2,n,.19,.2) for k,n in enumerate((64,67,71,67,72,71))]
-[pop(A[1]['says']+i*.16,300,.2) for i in range(3)]
-# 3 the floor
-steps(B[2]['s'],W3-.05,19,.2);add(fx,fade(rum,.1,.4),B[2]['s'],.5)
-for q in range(9): add(fx,thud,B[2]['s']+.05+q*.13,.34,rng.random()-.5)
-bell([76,79,84],W3,.14,.1)
-# 4 legs
-steps(B[3]['s'],EYE-.05,17,.22);[pop(EYE+.1+k*.05,420+k*160,.3) for k in(0,1)];sting(EYE+.1,.05)
-boing(LEG,110,.5,.3);add(fx,fade(growl(.25,120,190),.02,.05),LEG,.2)
-for k in range(8): add(fx,thud,RUN+.07+k*.13,.45,min(.8,k*.12))
-# 5 the jump
-for k in range(3): add(fx,thud,B[4]['s']+k*.14,.5,-.6)
-boing(J0,90,.55,.6);wind(J0,J1,.28);land(J1-.03,.8);add(fx,boom,J1,.6)
-[land(J1+.03+k*.06,.3) for k in range(3)];[pop(A[4]['back']-.26+k*.06,300,.14) for k in(0,1)]
+steps(B[1]['s'],Q1-.28,17,.2);boing(Q1-.28,170,.25,.22);lever(Q1);cricket(N1+.12);cricket(N1+.36);steps(HE,Q2-.28,18,.2);boing(Q2-.28,190,.25,.22);lever(Q2);cricket(N2+.1);pop(N2+.45,700,.15)
+# 3
+wind(SN,UP,.2);jingle(SN+.1,UP-.4,.05);sting(A[2]['touching'],.035)
+# 4
+add(fx,fade(sweep(60,300,UP-B[3]['s']+.1,1.5),.2,.05),B[3]['s'],.16);add(fx,boom,UP,.8);add(fx,fade(sweep(700,160,LD-UP),.05,.1),UP,.14);wind(UP,LD,.35);ah(UP+.1,.7,620,380,.14)
+# 5
+land(LD,.9);add(fx,boom,LD,.6);bell([76,83,88],WN,.13,.09);[pop(WN+.1+k*.12,500+k*80,.14) for k in range(3)]
 # 6
-pop(A[5]['number'],300,.16);ding(A[5]['two']-.05,81)
-def cloth(t0,d,g): add(fx,fade(flt(noise(d),[400,3800],'band'),.06,d*.5),t0,g)
-for c,n in((C1,76),(C2,79)): cloth(c+.08,.45,.3);land(c+.5,.45);ding(c+.55,n)
-# 7 and 8
-add(fx,boom,B[6]['s'],.6);sting(A[6]['picking'],.04)
-[(pop(VOTE+i*.13,380+i*90,.34),add(fx,clk(),VOTE+i*.13+.05,.4)) for i in range(3)];bell([69,73,76,81,85],PL-.05,.24,.07);add(fx,boom,PL-.05,.8)
+for k in range(11): boing(B[5]['s']+.05+k*.16+rng.random()*.05,110+rng.random()*130,.24,.28)
+steps(B[5]['s'],G0,17,.15);ah(G0+.05,.5,520,700,.12);add(fx,thud,G0+.1,.7);add(fx,thud,G0+.5,.7)
+popc(DS,TW,70,.3)
+# 7
+add(fx,boom,TW,.9);cloth=lambda t0,d,g:add(fx,fade(flt(noise(d),[400,3800],'band'),.06,d*.5),t0,g)
+cloth(TW,.8,.25);popc(TW,TC,12,.15);bell([76],A[6]['did'],.2);bell([72],A[6]['that'],.2);lever(TC+.2);bell([77],A[6]['this'],.2);bell([73],A[6]['to'],.2);popc(TT,BK,14,.12)
+# 8
+lever(BK-.05,.6);add(fx,fade(sweep(160,600,.35),.05,.1),BK,.12);land(BK+.42,.9)
+steps(SO,NU,18,.24);[boing(NU+k*.03,150+k*40,.25,.25) for k in range(3)]
+lever(Q3,1);lever(Q3+.02,.8);add(fx,boom,Q3+.13,1);add(fx,crash,Q3+.13,.25);bell([69,73,76,81,85],Q3+.15,.24,.06)
 # 9
-add(fx,fade(growl(.4,90,150),.05,.1),OPEN,.24);boing(FLY,200,.4,.5);wind(FLY,INS,.3);steps(OPEN,INS,16,.12);ah(FLY+.1,.45,420,640,.14)
-land(INS,.9);add(fx,boom,INS,1)
-for i in range(3): add(fx,clk(),LV+i*.16,.9);bell([72+i*4],LV+i*.16,.26)
-bell([81,84,88],A[8]['your'],.16,.08);[add(fx,hb,A[8]['turn']+.3+k*.45,.6) for k in range(4)]
+[(add(fx,clk(),OP+k*.06,.8),add(fx,thud,OP+.05+k*.06,.7)) for k in range(3)];add(fx,boom,OP,.9);wind(OP,BT,.4);ah(OP+.15,.8,500,700,.13);ah(AN+.1,.8,700,420,.13);popc(OP,BT,30,.2)
+land(BT+.05,1);add(fx,boom,BT,.8);popc(BT,BT+.5,16,.25)
+pop(TD,460,.3);pop(TD+.08,620,.3);boing(TK,240,.3,.25);ding(A[8]['only'],84)
+for x,n in((A[8]['goes']+.28,76),(A[8]['two'],79),(A[8]['three'],84)): pop(x,400,.25);bell([n],x,.24)
 def radio(i,x,b):
     seg={}.get(i)
     if not seg: return x
