@@ -19,10 +19,10 @@ mid=lambda n:440*2**((n-69)/12)
 
 A=[b['a'] for b in B]
 nb=round(T/.4839);beat=T/nb   # about 124 bpm, bouncy
-DK=A[1]['just']-.1;SEE=A[4]['somebody']-.05;BLOW=A[6]['and']-.1;HIT=A[6]['whole']-.1+.34;SN=A[7]['into']-.02;BUT=A[8]['but']-.06;SNZ=A[8]['sneeze'];I7=A[7]['i']-.08
-def on(t): return t<DK-.2 or A[5]['our']<=t<A[6]['takes'] or HIT<=t<I7-.1 or SN<=t<BUT-.1
-def soft(t): return B[2]['s']<=t<A[3]['then']-.1
-def fly(t): return False
+SNZ=A[6]['sneeze'];CH=SNZ+.45;OH=A[7]['oh']-.08;FZ=A[8]['but']-.06;JMP=B[8]['s']+.2;MOON=A[4]['find']-.12
+def on(t): return JMP<=t<FZ-.1
+def soft(t): return t<A[3]['something']-.3 or A[5]['he']-.1<=t<A[5]['ends']
+def fly(t): return MOON<=t<B[5]['s']-.1
 R1=[48,55,53,55];SC1=[72,76,79,84,81,79,76,74]
 mar=lambda f,d=.35:(np.sin(2*np.pi*f*tt(d))+.35*np.sin(2*np.pi*f*3.93*tt(d))*np.exp(-tt(d)*30))*ad(d,.002,.1)
 for i in range(nb):
@@ -46,11 +46,11 @@ hb=sweep(70,42,.16)*ad(.16,.004,.06)
 def beatH(t,e,d):
     while t<e: add(fx,hb,t,.8);add(fx,hb,t+.19,.55);t+=d
 
-drone(DK,B[2]['s'],[36,43,49],.13);drone(A[3]['then']-.1,SEE,[36,42,48],.14);drone(SEE,B[5]['s'],[43,50,55,59],.09);drone(A[6]['takes'],BLOW,[41,48,54],.12);drone(I7-.1,SN,[48,54,60],.09);drone(BUT,T,[45,52,57],.07)
-beatH(A[8]['and'],T-.3,.5)
+drone(.02,A[1]['the'],[36,43,48],.06);drone(A[3]['something']-.3,MOON,[36,42,48],.12);drone(MOON,B[5]['s'],[48,55,60,64],.08);drone(A[5]['so'],CH-.3,[41,48,54],.09);drone(CH+.5,OH,[40,46,52],.11);drone(OH,JMP,[43,49,55],.1);drone(FZ,T,[57,64,69,76],.06)
+beatH(A[3]['something'],MOON-.2,.5);beatH(B[6]['s'],CH-.2,.34);beatH(FZ+.3,T-.3,.55)
 wh=flt(noise(.32),[500,4000],'band')*np.sin(np.pi*tt(.32)/.32)**2
 for b in B[1:]: add(fx,wh,b['s']-.17,.32)
-for x in(A[0]['except'],A[1]['not'],A[1]['but'],A[2]['he'],A[3]['then'],A[4]['and'],A[5]['this'],BLOW,A[7]['i'],A[8]['but'],A[8]['and']): add(fx,wh,x-.2,.2)
+for x in(A[0]['and'],A[1]['even'],A[2]['they'],A[3]['something']-.2,MOON,A[5]['twenty'],A[5]['nobody'],A[5]['so'],OH,A[7]['i'],A[8]['and'],FZ,A[8]['even']): add(fx,wh,x-.2,.2)
 boom=sweep(110,28,1.3,.5)*ad(1.3,.003,.45)
 def sting(t0,g):
     for f in(622,659,932,988):x=np.sin(2*np.pi*f*tt(.9)*(1+.004*np.sin(2*np.pi*7*tt(.9))));add(fx,fade(x,.01,.6),t0,g)
@@ -92,39 +92,59 @@ def land(t0,g):
     for q in range(10): add(fx,stp,t0+rng.random()*.09,g*.45,rng.random()-.5)
 def wind(t0,t1,g):
     d=t1-t0;t=tt(d);add(fx,fade(flt(noise(d),[250,1500],'band')*(.7+.3*np.sin(2*np.pi*1.7*t)),.15,.25),t0,g)
-# 1
-add(fx,fade(rum,.05,.5),.02,.7);add(fx,boom,.03,.55);pop(.75,260,.18);pop(A[0]['me']-.05,240,.22)
-# 2 calm birds, then the shadow
-for q in range(4): add(fx,fade(sweep(2600,3400,.07),.01,.03),B[1]['s']+.25+q*.19+(q//2)*.35,.05,(-.4,.4)[q%2])
-add(fx,fade(rum,.4,.4),DK-.2,1.1);add(fx,fade(sweep(420,90,1.1),.1,.4),DK-.1,.16);add(fx,boom,A[1]['dark'],.7)
-# 3 the duck squeaks
-sq=lambda t0,g:add(fx,(sweep(700,1250,.12)+.4*np.sign(sweep(700,1250,.12)))*ad(.12,.01,.07),t0,g)
-sq(A[2]['bath']-.05,.22);sq(A[2]['bath']+.13,.18);pop(A[2]['baker'],260,.12)
-# 4 the flipper
-pop(A[3]['whose'],240,.2)
-d=B[4]['s']-A[3]['then']+.2;t=tt(d);add(fx,fade(flt(noise(d),[90,700],'band')*np.sin(np.pi*t/d)**1.5,.1,.2),A[3]['then']-.1,.55);add(fx,fade(rum,.3,.4),A[3]['moves'],1.1);add(fx,growl(1.2,60,44),A[3]['moves'],.22)
-# 5
-add(fx,fade(sweep(300,620,.45),.05,.2),A[4]['look'],.1);add(fx,boom,SEE-.2,.9);bell([60,64,67,72],SEE+.25,.2,.09)
-for q in range(2): pop(A[4]['looking']+q*.09,420,.22)
-# 6
-wave=lambda t0,g:add(fx,fade(flt(noise(2),[200,900],'band')*(.5+.5*np.sin(2*np.pi*.7*tt(2))),.3,.6),t0,g)
-wave(B[5]['s'],.16);wave(A[5]['this'],.16);pop(A[5]['baby'],420,.25);add(fx,boom,A[5]['this']-.05,.85);bell([60,67,72,76,79],A[5]['mother'],.24,.07)
-# 7 breath, blow, splash
-d=BLOW-A[6]['takes'];t=tt(d);add(fx,fade(flt(noise(d),[500,3500],'band')*(t/d)**1.3,.05,.03),A[6]['takes'],.32);add(fx,fade(sweep(140,420,d),.1,.05),A[6]['takes'],.12)
-d=HIT-BLOW+.1;add(fx,fade(flt(noise(d),[250,3800],'band'),.03,.1),BLOW,.36);add(fx,boom,BLOW,.8)
-def shower(t0,t1,g): d=t1-t0;add(fx,fade(flt(noise(d),[900,7000],'band')+.8*flt(noise(d),[200,900],'band'),.05,.2),t0,g)
-def splash(t0,g): add(fx,flt(noise(.9),[250,5000],'band')*ad(.9,.004,.2),t0,g);bubbles(t0,t0+.6,16,.1*g/.4)
-splash(HIT,.6);add(fx,boom,HIT,1);shower(HIT,I7,.1);bubbles(HIT+.3,I7,22,.09)
-# 8 one big gush for Nora only, then foam
-sq(B[7]['s']+.5,.12);shower(I7,SN,.24);splash(I7,.35);splash(SN,.5);boing(SN,150,.35,.45);bubbles(SN,B[8]['s'],26,.12);add(fx,thud,A[7]['snowman']+.02,.45);sq(A[7]['snowman']+.04,.28);sq(A[7]['snowman']+.24,.18)
-# 9
-shower(B[8]['s'],BUT,.06);steps(B[8]['s']+.1,A[8]['shares']+.1,9,.2);bell([72,76,79,84],A[8]['shares']+.1,.24,.07);bubbles(B[8]['s'],BUT,12,.07)
-for q in range(9): add(fx,fade(sweep(4300,4200,.05),.01,.02)*(.6+.4*np.sin(2*np.pi*60*tt(.05))),BUT+.1+q*.37,.05,(-.5,.5)[q%2])
-steps(BUT,A[8]['and'],5,.06)
-add(fx,fade(flt(noise(.55),[2500,8000],'band'),.08,.25),A[8]['whispering']-.05,.13)
 def ah(t0,d,f0,f1,g):
     t=tt(d);p=np.cumsum(f0*(f1/f0)**(t/d)*(1+.02*np.sin(2*np.pi*9*t)))/SR;x=2*(p%1)-1;x=flt(x,[600,1300],'band')+.5*flt(x,[200,600],'band')+.35*flt(noise(d),[1500,5000],'band');add(fx,fade(x[:len(t)],.06,.06),t0,g)
-ah(SNZ+.42,.3,260,330,.2);ah(SNZ+.82,.45,300,470,.26);add(fx,boom,SNZ+.35,.45)
+def snore(t0,g):   # one breath in, one little whistle out
+    x=growl(.85,70,88)*(.6+.4*np.sin(2*np.pi*19*tt(.85)));add(fx,x,t0,g);add(fx,fade(sweep(900,520,.7),.15,.4)+.3*fade(flt(noise(.7),[700,2500],'band'),.2,.4),t0+1.0,g*.3)
+def shh(t0,g,d=.4): add(fx,fade(flt(noise(d),[2500,8000],'band'),.06,.2),t0,g)
+def crickets(t0,t1,g):
+    k=0
+    while t0+k*.37<t1: add(fx,fade(sweep(4300,4200,.05),.01,.02)*(.6+.4*np.sin(2*np.pi*60*tt(.05))),t0+k*.37,g,(-.5,.5)[k%2]);k+=1
+crickets(.1,CH-.1,.04)
+# snoring until the moon wakes
+for q in(.35,2.3,4.3,6.9,8.9,11.2): snore(q,.16 if q<11 else .3)
+snore(MOON+.15,.34);snore(A[5]['short']+.1,.3);snore(A[5]['nobody'],.32)
+# 1
+add(fx,boom,.03,.4);shh(.05,.16);pop(.3,300,.14);ah(A[0]['and'],.35,250,310,.13);ah(A[0]['sneeze'],.42,280,420,.18)
+# 2
+sq=lambda t0,g:add(fx,(sweep(700,1250,.12)+.4*np.sign(sweep(700,1250,.12)))*ad(.12,.01,.07),t0,g)
+sq(A[1]['holds']-.08,.24);pop(A[1]['holds'],240,.2)
+for k in range(6): add(fx,pl(mid((72,79)[k%2]),.14),A[1]['even']+.05+k*.21,.2,(-.3,.3)[k%2])
+steps(A[1]['even'],B[2]['s'],7.5,.1)
+# 3
+shh(A[2]['whisper'],.1,.3);[pop(A[2]['all']-.05+k*.035,300+k*40,.09) for k in range(9)];add(fx,boom,A[2]['point'],.5)
+# 4
+wave=lambda t0,g:add(fx,fade(flt(noise(2),[200,900],'band')*(.5+.5*np.sin(2*np.pi*.7*tt(2))),.3,.6),t0,g)
+wave(B[3]['s'],.13);[add(fx,pl(mid(n),.2),A[3]['not']+k*.16,.2) for k,n in enumerate((60,57))];add(fx,boom,A[3]['something']-.25,.7);steps(A[3]['something'],B[4]['s'],5,.12)
+# 5 cloth, then the moon
+def cloth(t0,d,g): add(fx,fade(flt(noise(d),[400,3800],'band'),.06,d*.5),t0,g)
+cloth(A[4]['one']-.05,.45,.22);bell([72,76,79,84,88],A[4]['corner'],.1,.06);cloth(MOON-.05,.5,.24);bell([60,64,67,72,76,79,84],MOON+.03,.24,.06);add(fx,boom,MOON,.7)
+# 6
+add(fx,fade(sweep(900,170,A[5]['short']-A[5]['he']+.05),.1,.05),A[5]['he']-.05,.13);land(A[5]['short'],.6);boing(A[5]['short']+.02,110,.3,.45)
+for k in range(8): add(fx,clk(),A[5]['twenty']+k*.13,.28,(-.3,.3)[k%2])
+ding(A[5]['ago']-.1,76);steps(A[5]['nobody'],A[5]['so'],6,.1);pop(A[5]['so']+.06,330,.22);pop(A[5]['so']+.22,440,.2)
+# 7 the sneeze
+ah(B[6]['s']+.08,.3,250,310,.16);ah(A[6]['i'],.34,290,390,.2);ah(SNZ+.02,.4,330,560,.3)
+add(fx,fade(flt(noise(.16),[2200,9000],'band'),.01,.05),CH-.04,.5);add(fx,crash,CH+.06,.6);add(fx,boom,CH+.06,1.1)
+d=.34;t=tt(d);p=np.cumsum(520*(210/520)**(t/d))/SR;x=2*(p%1)-1;add(fx,fade(flt(x,[350,1400],'band')+.4*flt(x,[1400,3200],'band'),.01,.15),CH+.06,.42)
+wind(CH+.1,CH+.95,.35);crowdboing(CH+.4,.14);add(fx,fade(sweep(300,1100,.6),.05,.2),CH+.4,.1)
+# 8
+pop(A[7]['opens'],200,.34);boing(A[7]['opens']+.02,160,.2,.3);sting(OH,.07);add(fx,boom,OH,.8);[pop(OH+.02+k*.1,500+k*60,.18) for k in(0,1)]
+for k in range(6): add(fx,thud,A[7]['i']+k*.17,.3,(-.3,.3)[k%2])
+ding(A[7]['am'],84)
+# 9 the leap, morning, silence
+boing(JMP-.02,90,.5,.55);add(fx,boom,JMP,.9);add(fx,fade(sweep(180,1300,1.0),.05,.4),JMP,.12);wind(JMP,JMP+1.1,.2);bell([60,64,67,72,76,79,84,88],A[8]['and'],.24,.06)
+def cheer(t0,t1,g):
+    d=t1-t0
+    for q in range(26):
+        dd=.35+rng.random()*.4;ah(t0+rng.random()*max(.05,d-dd),dd,230+rng.random()*260,300+rng.random()*330,g*(.5+rng.random()*.5))
+cheer(A[8]['and']-.05,FZ,.05);[add(fx,clap,A[8]['and']+rng.random()*(FZ-A[8]['and']-.1),.07,rng.random()-.5) for q in range(40)]
+for k in range(5): add(fx,fade(sweep(2600,3400,.07),.01,.03),A[8]['morning']+k*.15,.06,(-.4,.4)[k%2])
+# freeze: a tape stop, then icy ticks
+add(fx,fade(sweep(700,40,.45,.7),.01,.05),FZ-.1,.3);add(fx,boom,FZ+.05,.8)
+for k,n in enumerate((96,91,88)): add(fx,pl(mid(n),.5),FZ+.35+k*.09,.14)
+for k in range(7): add(fx,clk(),FZ+.9+k*.5,.1)
+pop(A[8]['dog']+.1,260,.2);pop(A[8]['midair']-.1,260,.16);bell([81,80,76],T-1.0,.16,.14)
 def radio(i,x,b):
     seg={}.get(i)
     if not seg: return x
