@@ -1,0 +1,25 @@
+{
+ "lines": [
+  "This is my whole island. One block. And that shark looks hungry.",
+  "I have a fishing rod, and one bird who never helps me.",
+  "My first catch is a block! Now my island has two.",
+  "Three! Four! Five! I have a garden, a chair, and a palm tree.",
+  "Crunch! The shark eats the garden, then the chair, then the tree. Back to one.",
+  "Then I hook something heavy. I pull, I pull harder, and it pops right out!",
+  "It was the plug. The whole sea goes down the drain.",
+  "And my little block? It is the very top of a giant castle.",
+  "But look at that window. The light was on the whole time. So who lives under my feet?"
+ ],
+ "gaps": [
+  0.18,
+  0.18,
+  0.18,
+  0.2,
+  0.25,
+  0.3,
+  0.25,
+  0.4,
+  1.35
+ ],
+ "voice": 10
+}
