@@ -27,7 +27,7 @@ Read 1 January 2027, about 04:30 UTC, from Windsor: 28 posts over the last 28 da
 ## Next topics: variety (in order)
 Tip for all: about 16 s, a short voice from the start, a choice on screen from the first frame.
 1. (done, 1 January 2027, `candy_cat`) "Red or blue?": two colours of marbles fall, mix, and a hidden picture appears. First frame: both streams already falling, pick the one that will fill more.
-2. "Only on yellow": a finger game on an original beat; shapes land on a line, faster and faster, one trap at the end. Ask for taps on the table, never on the screen: a tap on the screen pauses the video. First frame: the first shape is already falling. Freshest trend of the list, one source only: make it by 6 January.
+2. (done, 2 January 2027, `only_yellow`) "Only on yellow": a finger game on an original beat; shapes land on a line, faster and faster, one trap at the end. Ask for taps on the table, never on the screen: a tap on the screen pauses the video. First frame: the first shape is already falling. Freshest trend of the list, one source only: make it by 6 January.
 3. (done, 1 January 2027, `falls_up`) "Everything falls down, except him": tiny story, one small triangle falls up in a world where all falls down; three answers (rope, hat, let go) tried one after the other, then a funny turn. New look, not the square town. First frame: he is already slipping off the ground, upwards.
 4. "0% to 100%": one dot loads into a galaxy, a new scale every 10%. First frame: the dot at 1%, "what is it at 100%?".
 5. "Same colour or not?": two tiles in light and shadow, 3 to 5 s to answer, then a moving mask gives the proof. First frame: the two tiles already pulsing, YES or NO on screen.
