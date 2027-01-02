@@ -28,20 +28,24 @@ Channel: Windsor youtube account 305958. The videos are the ones already publish
 11. last-stage-ep-4 / The_Last_Stage_Part_4.mp4
 12. var-ring-escape / Ring_Escape.mp4 (barely shown on TikTok, so worth a second chance)
 13. last-stage-ep-5 / The_Last_Stage_Part_5.mp4
-Seasonal, first choice until 2 January 2027 (no 24 hour wait): var-pause-2027 / Pause_Your_2027_Word.mp4.
-Seasonal, only on 31 December or 1 to 2 January, before the rest: var-month-race / month_race.mp4.
+Seasonal, expired after 2 January 2027, do not post: var-month-race / month_race.mp4.
 Then, by the rules above (check the TikTok results first):
 - var-square-town / square_town.mp4 (54% of its length watched on TikTok)
 - floor-minus-one-ep-1 / Floor_Minus_One_Part_1.mp4, Floor-Minus-One-ep-2 (capitals in the branch name) / Floor_Minus_One_Part_2.mp4, then floor-minus-one-ep-3 to 5 / Floor_Minus_One_Part_3.mp4 to 5
-- everybody-except-me-ep-1 to 4 / Everybody_Except_Me_Part_1.mp4 to 4
+- everybody-except-me-ep-1 to 5 / Everybody_Except_Me_Part_1.mp4 to 5 (complete)
 - var-doubling / doubling-bounce.mp4 (0 views shown on TikTok, count probably blocked)
 - var-red-or-blue / red_or_blue.mp4 (TikTok 1 January 2027, about 09:22 UTC: wait 24 hours)
-- pick-a-door-ep-1 / Pick_a_Door_Part_1.mp4 (wait for part 2 on TikTok)
+- pick-a-door-ep-1 to 3 / Pick_a_Door_Part_1.mp4 to 3 (part 3: TikTok 2 January 2027, about 06:23 UTC: wait 24 hours)
+- var-only-yellow / only_on_yellow.mp4 (59% of its length watched on TikTok after 3 hours; TikTok 2 January 2027, about 09:17 UTC: wait 24 hours)
+- var-falls-up / falls_up.mp4 (43% of its length watched on TikTok; TikTok 1 January 2027, about 21:18 UTC: wait 24 hours)
+- one-block-island-ep-1 / One_Block_Island_Part_1.mp4 (TikTok 2 January 2027, about 12:23 UTC: wait for part 2 on TikTok)
 Never: test-hosting.
 
 ## Posted
 1. 31 December 2026. var-light-second / Light_One_Second.mp4. "How far does light get in one second? ✨ #shorts". Video id I1MOJtRePO4.
 2. 31 December 2026. var-body-2026 / body_2026_recap.mp4. "How many times did your heart beat in 2026? 🫀 #shorts". Video id wZc9VhQOr6w. Found on the channel on 1 January; not uploaded through Windsor.
 3. 1 January 2027. new-year-2027 / The_Six_Is_Stuck_2027.mp4. "10 seconds to midnight and the 6 is stuck! 🎆 #shorts". Video id SMC8AYoEYYI.
+4. 2 January 2027. var-pause-2027 / Pause_Your_2027_Word.mp4. "Pause it! Which word will be yours for 2027? 🎆 #shorts". Video id mSukJJUlYAE.
 
 Results read 1 January 2027, about 12:45 UTC (views / likes): light second 1,665 / 19; body recap 752 / 3.
+Results read 2 January 2027, about 12:45 UTC (views / likes): light second 1,670 / 19; body recap 813 / 3; New Year 886 / 3.
